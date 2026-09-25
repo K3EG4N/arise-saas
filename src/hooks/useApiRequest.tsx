@@ -1,65 +1,101 @@
 import axios from "axios";
+import { useRef, useState } from "react";
 import { message } from "antd";
-import { useState } from "react";
 import type { IResult, IValidation } from "@/interfaces/IRequest";
+
+interface ExecuteOptions {
+  successMessage?: string;
+  errorFallback?: string;
+  silent?: boolean;
+  silentSuccess?: boolean;
+}
+
+const isCancelError = (err: unknown) =>
+  axios.isCancel(err) ||
+  (err instanceof DOMException && err.name === "AbortError");
+
+function getFirstValidationError(
+  problemDetails?: IValidation,
+): string | undefined {
+  if (!problemDetails?.errors) return undefined;
+
+  const firstKey = Object.keys(problemDetails.errors)[0];
+  if (!firstKey) return undefined;
+
+  return problemDetails.errors[firstKey][0];
+}
+
+function parseError(err: unknown, errorFallback?: string) {
+  const isCancel = isCancelError(err);
+
+  if (axios.isAxiosError<IValidation>(err)) {
+    const problemDetails = err.response?.data;
+    const firstError = getFirstValidationError(problemDetails);
+
+    return {
+      message:
+        firstError ??
+        problemDetails?.title ??
+        errorFallback ??
+        "Ocurrió un error",
+      status: err.response?.status,
+      problemDetails,
+      isCancel,
+    };
+  }
+
+  return {
+    message: errorFallback ?? "Ocurrió un error",
+    status: undefined,
+    problemDetails: undefined,
+    isCancel,
+  };
+}
 
 export const useApiRequest = () => {
   const [loading, setLoading] = useState(false);
 
-  function getFirstValidationError(
-    problemDetails?: IValidation,
-  ): string | undefined {
-    if (!problemDetails?.errors) return undefined;
-
-    const firstKey = Object.keys(problemDetails.errors)[0];
-    if (!firstKey) return undefined;
-
-    return problemDetails.errors[firstKey][0];
-  }
+  const pendingRef = useRef(0);
 
   const execute = async <T = never,>(
     fn: () => Promise<IResult<T>>,
-    options?: { successMessage?: string; errorFallback?: string },
+    options?: ExecuteOptions,
   ): Promise<IResult<T> | null> => {
+    pendingRef.current++;
     setLoading(true);
 
     try {
       const result = await fn();
 
-      if (result.message) {
-        message.success(result.message);
-      } else if (options?.successMessage) {
-        message.success(options.successMessage);
+      if (!options?.silentSuccess) {
+        if (result.message) {
+          message.success(result.message);
+        } else if (options?.successMessage) {
+          message.success(options.successMessage);
+        }
       }
-
-      setLoading(false);
 
       return result;
     } catch (err) {
-      if (axios.isAxiosError<IValidation>(err)) {
-        const problemDetails = err.response?.data;
+      const { message: errorMessage, isCancel } = parseError(
+        err,
+        options?.errorFallback,
+      );
 
-        const firstError = getFirstValidationError(problemDetails);
-
-        if (!axios.isCancel(err)) {
-          setLoading(false);
-          message.error(
-            firstError ??
-              problemDetails?.title ??
-              options?.errorFallback ??
-              "Ocurrió un error",
-          );
-        }
-      } else {
-        message.error(options?.errorFallback ?? "Ocurrió un error");
+      if (!isCancel && !options?.silent) {
+        message.error(errorMessage);
       }
 
       return null;
+    } finally {
+      pendingRef.current--;
+      if (pendingRef.current === 0) setLoading(false);
     }
   };
 
   return {
     execute,
+    parseError,
     loading,
   };
 };

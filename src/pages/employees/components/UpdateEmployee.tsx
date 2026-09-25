@@ -3,7 +3,7 @@ import { ComboBox, DatePicker, DropZone, Input, Modal } from "arise-ui";
 import { GENDER_OPTIONS } from "@/enums/Gender";
 import { useDepartmentOptions } from "@/hooks/department/useDepartmentOptions";
 import { useUpdateEmployee } from "../hooks/useUpdateEmployee";
-import type { IUpdateEmployeeModal } from "../interfaces/IEmployee";
+import type { IUpdateEmployeeModal } from "../../../interfaces/employee/IEmployee";
 
 export const UpdateEmployee = ({
   isOpen,

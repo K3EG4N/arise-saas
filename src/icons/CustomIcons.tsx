@@ -235,3 +235,122 @@ export const MailBoxSolid = ({ className }: SVGProps<SVGSVGElement>) => {
     </svg>
   );
 };
+
+export const FilterOutline = ({ className }: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      stroke="currentColor"
+      fill="currentColor"
+      viewBox="0 0 24 24"
+      className={`size-5.5 stroke-0 text-inherit ${className ?? ""}`}
+    >
+      <path d="M2.75 6a.75.75 0 0 0 0 1.5h18.5a.75.75 0 0 0 0-1.5H2.75ZM6 11.75a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H6.75a.75.75 0 0 1-.75-.75Zm4 4.938a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path>
+    </svg>
+  );
+};
+
+export const CloudDownloadOutline = ({
+  className,
+}: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      stroke="currentColor"
+      fill="none"
+      viewBox="0 0 24 24"
+      className={`size-4.5 stroke-[1.5] text-inherit ${className ?? ""}`}
+    >
+      <path d="M12 13v8l-4-4"></path>
+      <path d="m12 21 4-4"></path>
+      <path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"></path>
+    </svg>
+  );
+};
+
+export const SliderOutline = ({ className }: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      className={`size-4.5 stroke-1 text-inherit ${className ?? ""}`}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6 13.5V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m12-3V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m-6-9V3.75m0 3.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 9.75V10.5"
+      />
+    </svg>
+  );
+};
+
+export const CloudUploadOutline = ({ className }: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      stroke="currentColor"
+      fill="none"
+      viewBox="0 0 24 24"
+      className={`size-4.5 stroke-[1.5] text-inherit ${className ?? ""}`}
+    >
+      <path d="M12 13v8"></path>
+      <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+      <path d="m8 17 4-4 4 4"></path>
+    </svg>
+  );
+};
+
+export const MaleOutline = ({ className }: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      stroke="currentColor"
+      fill="currentColor"
+      viewBox="0 0 512 512"
+      className={`size-5.5 stroke-[1.5] text-inherit ${className ?? ""}`}
+    >
+      <circle
+        cx="216"
+        cy="296"
+        r="152"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="32"
+      ></circle>
+      <path
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="32"
+        d="M448 160V64h-96m-28 124L448 64"
+      ></path>
+    </svg>
+  );
+};
+
+export const FemaleOutline = ({ className }: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      stroke="currentColor"
+      fill="currentColor"
+      stroke-width="0"
+      viewBox="0 0 512 512"
+      className={`size-5.5 stroke-[1.5] text-inherit ${className ?? ""}`}
+    >
+      <circle
+        cx="256"
+        cy="184"
+        r="152"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="32"
+      ></circle>
+      <path
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="32"
+        d="M256 336v144m58-64H198"
+      ></path>
+    </svg>
+  );
+};

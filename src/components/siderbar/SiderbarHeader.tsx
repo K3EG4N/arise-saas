@@ -1,5 +1,6 @@
 import { RightOutlined, LeftOutlined } from "@ant-design/icons";
 import { Tag } from "antd";
+import AriseLogo from "@/assets/arise-logo-vector.svg?react";
 
 export const SiderbarHeader = ({
   collapsed,
@@ -11,12 +12,13 @@ export const SiderbarHeader = ({
   return (
     <div className="flex items-center gap-3">
       <div className="relative flex size-11 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white shadow-sm">
-        <img
+        {/* <img
           draggable={false}
           src="/logo.png"
           alt="arise-logo"
           className="size-10 shrink-0 object-contain p-1.5"
-        />
+        /> */}
+        <AriseLogo className="size-10 shrink-0 object-contain p-1.5" />
 
         {collapsed && (
           <button

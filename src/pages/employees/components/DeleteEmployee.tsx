@@ -1,5 +1,5 @@
 import { Modal } from "arise-ui";
-import type { IDeleteEmployeeModal } from "../interfaces/IEmployee";
+import type { IDeleteEmployeeModal } from "../../../interfaces/employee/IEmployee";
 
 export const DeleteEmployee = ({
   isOpen,

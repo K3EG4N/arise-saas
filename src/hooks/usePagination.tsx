@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { IPagination } from "../interfaces/IPagination";
 
 export function usePagination({
-  initialTake = 10,
+  initialTake = 15,
 }: { initialTake?: number } = {}) {
   const [pagination, setPagination] = useState<IPagination>({
     page: 0,

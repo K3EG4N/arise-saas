@@ -17,9 +17,27 @@ export interface ICustomTable<T> {
   rowKey: (record: T, index: number) => string | number;
 }
 
-export interface ITableButtons {
-  type?: "link" | "text" | "default" | "primary" | "dashed" | undefined;
+export interface ITableButtonItem {
+  key?: string;
+  label: string;
   icon?: React.ReactNode;
+  disabled?: boolean;
   onClick: () => void;
-  label?: string;
 }
+
+interface ITableButtonBase {
+  type?: "link" | "text" | "default" | "primary" | "dashed";
+  icon?: React.ReactNode;
+  label?: string;
+  disabled?: boolean;
+}
+
+export interface ITableActionButton extends ITableButtonBase {
+  onClick: () => void;
+}
+
+export interface ITableDropdownButton extends ITableButtonBase {
+  items: ITableButtonItem[];
+}
+
+export type ITableButtons = ITableActionButton | ITableDropdownButton;

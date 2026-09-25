@@ -1,5 +1,6 @@
+import { memo, useMemo } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Spin } from "antd";
-import type { ReactNode } from "react";
 
 export interface DataTableColumn<T> {
   title: ReactNode;
@@ -8,34 +9,102 @@ export interface DataTableColumn<T> {
   className?: string;
   width?: number;
   align?: "left" | "center" | "right";
-  render?: (value: unknown, record: T, index: number) => ReactNode;
+  render?: (record: T, index: number) => ReactNode;
 }
+
+type RowKey<T> = keyof T | ((record: T, index: number) => string | number);
 
 interface DataTableProps<T> {
   data: T[];
   columns: DataTableColumn<T>[];
   loading?: boolean;
-  rowKey: (record: T, index: number) => string | number;
+  rowKey?: RowKey<T>;
   emptyText?: string;
 }
 
 const ALIGN_CLASS = {
-  left: "text-left",
-  center: "text-center",
-  right: "text-right",
+  left: "justify-start text-left",
+  center: "justify-center text-center",
+  right: "justify-end text-right",
 } as const;
 
-function getColumnClassName<T>(col: DataTableColumn<T>) {
-  if (col.className) return col.className;
-  if (col.width) return "";
-  return "flex-1";
+const SCROLL_GUTTER: CSSProperties = { scrollbarGutter: "stable" };
+
+const ROW_STYLE: CSSProperties = {
+  contentVisibility: "auto",
+  containIntrinsicSize: "auto 49px",
+};
+
+interface ColumnMeta<T> {
+  key: string;
+  col: DataTableColumn<T>;
+  headerClassName: string;
+  cellClassName: string;
+  style?: CSSProperties;
 }
 
-function getColumnStyle<T>(col: DataTableColumn<T>) {
-  if (col.className) return undefined;
-  if (col.width) return { width: col.width, flex: "0 0 auto" as const };
-  return undefined;
+function buildColumnMeta<T>(columns: DataTableColumn<T>[]): ColumnMeta<T>[] {
+  return columns.map((col, index) => {
+    const layout = col.className ?? (col.width ? "" : "flex-1");
+    const align = ALIGN_CLASS[col.align ?? "left"];
+    const style: CSSProperties | undefined =
+      !col.className && col.width
+        ? { width: col.width, flex: "0 0 auto" }
+        : undefined;
+
+    return {
+      key: col.key ?? String(col.dataIndex ?? index),
+      col,
+      headerClassName: `shrink-0 truncate px-4 py-3.5 text-sm font-semibold text-stone-700 ${layout} ${align}`,
+      cellClassName: `flex shrink-0 items-center overflow-hidden px-4 py-3.5 text-sm text-stone-700 ${layout} ${align}`,
+      style,
+    };
+  });
 }
+
+function resolveRowKey<T>(
+  record: T,
+  index: number,
+  rowKey?: RowKey<T>,
+): string | number {
+  if (typeof rowKey === "function") {
+    return rowKey(record, index) ?? `__row_${index}`;
+  }
+
+  const field = String(rowKey ?? "id");
+  const value = (record as Record<string, unknown>)[field];
+
+  return typeof value === "string" || typeof value === "number"
+    ? value
+    : `__row_${index}`;
+}
+
+interface RowProps<T> {
+  record: T;
+  rowIndex: number;
+  columns: ColumnMeta<T>[];
+}
+
+const DataTableRowInner = <T,>({ record, rowIndex, columns }: RowProps<T>) => (
+  <div
+    className="flex border-b border-stone-100 transition-colors last:border-b-0 hover:bg-stone-100"
+    style={ROW_STYLE}
+  >
+    {columns.map(({ key, col, cellClassName, style }) => {
+      const value = col.dataIndex
+        ? (record as Record<string, unknown>)[col.dataIndex as string]
+        : undefined;
+
+      return (
+        <div key={key} className={cellClassName} style={style}>
+          {col.render ? col.render(record, rowIndex) : (value as ReactNode)}
+        </div>
+      );
+    })}
+  </div>
+);
+
+const DataTableRow = memo(DataTableRowInner) as typeof DataTableRowInner;
 
 export const DataTable = <T,>({
   data,
@@ -44,62 +113,34 @@ export const DataTable = <T,>({
   rowKey,
   emptyText = "Sin registros",
 }: DataTableProps<T>) => {
+  const columnMeta = useMemo(() => buildColumnMeta(columns), [columns]);
+
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <div
-        className="flex shrink-0 border-b overflow-y-hidden border-stone-200 bg-stone-50"
-        style={{ scrollbarGutter: "stable" }}
+        className="flex shrink-0 overflow-y-hidden border-b border-stone-200 bg-stone-50"
+        style={SCROLL_GUTTER}
       >
-        {columns.map((col) => (
-          <div
-            key={col.key ?? String(col.dataIndex)}
-            className={`shrink-0 truncate px-4 py-3.5 text-sm font-semibold text-stone-700 ${getColumnClassName(
-              col,
-            )} ${ALIGN_CLASS[col.align ?? "left"]}`}
-            style={getColumnStyle(col)}
-          >
+        {columnMeta.map(({ key, col, headerClassName, style }) => (
+          <div key={key} className={headerClassName} style={style}>
             {col.title}
           </div>
         ))}
       </div>
 
-      <div
-        className="min-h-0 flex-1 overflow-y-auto"
-        style={{ scrollbarGutter: "stable" }}
-      >
+      <div className="min-h-0 flex-1 overflow-y-auto" style={SCROLL_GUTTER}>
         {data.length === 0 && !loading ? (
           <div className="flex h-full items-center justify-center text-sm text-stone-400">
             {emptyText}
           </div>
         ) : (
           data.map((record, rowIndex) => (
-            <div
-              key={rowKey(record, rowIndex)}
-              className="flex border-b border-stone-100 transition-colors last:border-b-0 hover:bg-stone-100"
-            >
-              {columns.map((col) => {
-                const key = col.key ?? String(col.dataIndex);
-                const value = col.dataIndex
-                  ? (record as Record<string, unknown>)[col.dataIndex as string]
-                  : undefined;
-
-                const content = col.render
-                  ? col.render(value, record, rowIndex)
-                  : (value as ReactNode);
-
-                return (
-                  <div
-                    key={key}
-                    className={`shrink-0 truncate px-4 py-3.5 text-sm text-stone-700 ${getColumnClassName(
-                      col,
-                    )} ${ALIGN_CLASS[col.align ?? "left"]}`}
-                    style={getColumnStyle(col)}
-                  >
-                    {content}
-                  </div>
-                );
-              })}
-            </div>
+            <DataTableRow
+              key={resolveRowKey(record, rowIndex, rowKey)}
+              record={record}
+              rowIndex={rowIndex}
+              columns={columnMeta}
+            />
           ))
         )}
       </div>

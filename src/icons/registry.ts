@@ -4,6 +4,11 @@ import {
   SettingOutlined,
   SettingFilled,
   ReloadOutlined,
+  PlusOutlined,
+  EditFilled,
+  EditOutlined,
+  DeleteOutlined,
+  ZoomInOutlined,
 } from "@ant-design/icons";
 import type { ComponentType } from "react";
 import {
@@ -23,6 +28,12 @@ import {
   TeamSolid,
   UsersOutline,
   UsersSolid,
+  FilterOutline,
+  CloudDownloadOutline,
+  SliderOutline,
+  CloudUploadOutline,
+  MaleOutline,
+  FemaleOutline,
 } from "./CustomIcons";
 
 export type IconAlias =
@@ -36,13 +47,23 @@ export type IconAlias =
   | "safety"
   | "mailBox"
   | "refresh"
+  | "add"
+  | "edit"
+  | "delete"
+  | "detail"
+  | "filter"
+  | "upload"
+  | "download"
+  | "slider"
+  | "male"
+  | "female"
   | "audit";
 export type IconVariant = "solid" | "outline";
 
 interface IconEntry {
   outline: ComponentType<any>;
   solid: ComponentType<any>;
-  defaultVariant: IconVariant; // por si el alias no especifica variante
+  defaultVariant: IconVariant;
 }
 
 export const ICON_REGISTRY: Record<IconAlias, IconEntry> = {
@@ -95,6 +116,56 @@ export const ICON_REGISTRY: Record<IconAlias, IconEntry> = {
   refresh: {
     outline: ReloadOutlined,
     solid: ReloadOutlined,
+    defaultVariant: "outline",
+  },
+  add: {
+    outline: PlusOutlined,
+    solid: PlusOutlined,
+    defaultVariant: "outline",
+  },
+  edit: {
+    outline: EditOutlined,
+    solid: EditOutlined,
+    defaultVariant: "outline",
+  },
+  delete: {
+    outline: DeleteOutlined,
+    solid: DeleteOutlined,
+    defaultVariant: "outline",
+  },
+  detail: {
+    outline: ZoomInOutlined,
+    solid: ZoomInOutlined,
+    defaultVariant: "outline",
+  },
+  filter: {
+    outline: FilterOutline,
+    solid: FilterOutline,
+    defaultVariant: "outline",
+  },
+  download: {
+    outline: CloudDownloadOutline,
+    solid: CloudDownloadOutline,
+    defaultVariant: "outline",
+  },
+  slider: {
+    outline: SliderOutline,
+    solid: SliderOutline,
+    defaultVariant: "outline",
+  },
+  upload: {
+    outline: CloudUploadOutline,
+    solid: CloudUploadOutline,
+    defaultVariant: "outline",
+  },
+  male: {
+    outline: MaleOutline,
+    solid: MaleOutline,
+    defaultVariant: "outline",
+  },
+  female: {
+    outline: FemaleOutline,
+    solid: FemaleOutline,
     defaultVariant: "outline",
   },
 };

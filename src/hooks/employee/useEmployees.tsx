@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { EmployeeService } from "@/services/EmployeeService";
 import { useApiRequest } from "../useApiRequest";
 import { useAbortController } from "../useAbortControler";
-import type { IEmployees } from "@/pages/employees/interfaces/IEmployee";
+import type { IEmployees } from "@/interfaces/employee/IEmployee";
 import type { IPagedResult, IPagination } from "@/interfaces/IPagination";
 
 export const useEmployees = (pagination: IPagination) => {

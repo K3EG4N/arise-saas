@@ -18,6 +18,7 @@ interface FieldProps {
   children: ReactNode;
   className?: string;
   rightLabel?: string;
+  required?: boolean;
 }
 
 export const Field = ({
@@ -25,10 +26,18 @@ export const Field = ({
   children,
   className = "w-full",
   rightLabel,
+  required,
 }: FieldProps) => (
   <div className={className}>
     <div className="flex items-center justify-between">
-      <Typography.Text style={labelStyle}>{label}</Typography.Text>
+      <div>
+        <Typography.Text style={labelStyle}>{label}</Typography.Text>
+        {required ? (
+          <Typography.Text style={{ color: "#E3281D", marginLeft: "2.5px" }}>
+            *
+          </Typography.Text>
+        ) : null}
+      </div>
       {rightLabel && (
         <Typography.Text style={rightLabelStyle}>{rightLabel}</Typography.Text>
       )}

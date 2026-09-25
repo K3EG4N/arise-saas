@@ -11,7 +11,13 @@ export const PageHeader = ({
   const navigate = useNavigate();
 
   return (
-    <>
+    <section className="flex w-full justify-between">
+      <div>
+        <Typography.Title level={2} style={{ marginBottom: 0 }}>
+          {title}
+        </Typography.Title>
+        <Typography.Text type="secondary">{description}</Typography.Text>
+      </div>
       <Breadcrumb
         items={[
           {
@@ -27,12 +33,6 @@ export const PageHeader = ({
         ]}
         style={{ fontSize: 13 }}
       />
-      <div>
-        <Typography.Title level={2} style={{ marginBottom: 0 }}>
-          {title}
-        </Typography.Title>
-        <Typography.Text type="secondary">{description}</Typography.Text>
-      </div>
-    </>
+    </section>
   );
 };

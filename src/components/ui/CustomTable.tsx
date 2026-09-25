@@ -1,8 +1,10 @@
-import type { ICustomTable } from "@/interfaces/ui/ICustomTable";
 import { Button, Flex } from "antd";
 import { CustomSearch } from "./CustomSearch";
 import { DataTable } from "./DataTable";
 import { PaginationFooter } from "./PaginationFooter";
+import { resolveIcon } from "@/icons/resolveIcon";
+import { TableButton } from "./table/TableButtons";
+import type { ICustomTable } from "@/interfaces/ui/ICustomTable";
 
 export const CustomTable = <T,>({
   data,
@@ -16,7 +18,7 @@ export const CustomTable = <T,>({
   meta,
   rowKey,
 }: ICustomTable<T>) => {
-  const PAGE_SIZE_OPTIONS = [10, 50, 100];
+  const PAGE_SIZE_OPTIONS = [15, 25, 50];
 
   const handlePageChange = (page: number, pageSize?: number) => {
     onPaginationChange?.((prev) => ({
@@ -49,18 +51,13 @@ export const CustomTable = <T,>({
       <Flex justify="space-between" className="shrink-0">
         <Flex gap={8}>
           {buttons?.map((button, index) => (
-            <Button
-              key={index}
-              type={button.type}
-              icon={button.icon}
-              onClick={button.onClick}
-            >
-              {button.label}
-            </Button>
+            <TableButton key={button.label ?? index} button={button} />
           ))}
         </Flex>
         <Flex gap={8} align="center">
           {enableSearch && <CustomSearch onSearch={handleSearch} />}
+          <Button icon={resolveIcon("filter")?.element}>Filtros</Button>
+          <Button icon={resolveIcon("slider")?.element}>Columnas</Button>
           {/* {filters && filters.length > 0 && (
             <TableFilter filters={filters} onApply={handleFilter} />
           )} */}

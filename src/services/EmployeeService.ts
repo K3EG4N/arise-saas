@@ -2,23 +2,35 @@ import { httpClient } from "./api/axiosInstance";
 import type {
   ICreateEmployeeRequest,
   IEmployees,
+  IEmployeesStatistics,
   IUpdateEmployeeRequest,
-} from "@/pages/employees/interfaces/IEmployee";
+} from "@/interfaces/employee/IEmployee";
 import type { IBaseResponse } from "@/interfaces/IBaseResponse";
 import type { ICurrentUser } from "@/interfaces/IAuth";
 import type { IResult } from "@/interfaces/IRequest";
 import type { IPagedResult, IPagination } from "@/interfaces/IPagination";
 
-const getAllEmployees = async (
-  filter: IPagination,
-  signal?: AbortSignal,
-) => {
+const getAllEmployees = async (filter: IPagination, signal?: AbortSignal) => {
   const response = await httpClient.get<IResult<IPagedResult<IEmployees>>>(
     "/employee",
     {
       params: filter,
       signal: signal || new AbortController().signal,
     },
+  );
+  return response.data;
+};
+
+const validateEmployeeDni = async (dni: string) => {
+  const response = await httpClient.get<IResult>(
+    `/employee/validate-dni/${dni}`,
+  );
+  return response.data;
+};
+
+const getEmployeesStatistics = async () => {
+  const response = await httpClient.get<IResult<IEmployeesStatistics>>(
+    "/employee/statistics",
   );
   return response.data;
 };
@@ -44,6 +56,8 @@ const GetEmployeeByUserId = async (userId: string) => {
 
 export const EmployeeService = {
   getAllEmployees,
+  validateEmployeeDni,
+  getEmployeesStatistics,
   GetEmployeeByUserId,
   CreateEmployee,
   UpdateEmployee,
