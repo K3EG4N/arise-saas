@@ -12,7 +12,8 @@ export const CustomTable = <T,>({
   loading,
   buttons,
   enableSearch,
-  //   filters,
+  filters,
+  customizable,
   pagination,
   onPaginationChange,
   meta,
@@ -56,8 +57,12 @@ export const CustomTable = <T,>({
         </Flex>
         <Flex gap={8} align="center">
           {enableSearch && <CustomSearch onSearch={handleSearch} />}
-          <Button icon={resolveIcon("filter")?.element}>Filtros</Button>
-          <Button icon={resolveIcon("slider")?.element}>Columnas</Button>
+          {filters && (
+            <Button icon={resolveIcon("filter")?.element}>Filtros</Button>
+          )}
+          {customizable && (
+            <Button icon={resolveIcon("slider")?.element}>Columnas</Button>
+          )}
           {/* {filters && filters.length > 0 && (
             <TableFilter filters={filters} onApply={handleFilter} />
           )} */}

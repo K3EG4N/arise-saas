@@ -10,6 +10,8 @@ export interface ICustomTable<T> {
   buttons?: ITableButtons[];
   enableSearch?: boolean;
   //   filters?: FilterConfig[];
+  filters?: boolean;
+  customizable?: boolean;
   //   onFilter?: (values: FilterValues) => void;
   pagination?: IPagination;
   onPaginationChange?: React.Dispatch<React.SetStateAction<IPagination>>;
