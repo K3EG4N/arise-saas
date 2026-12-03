@@ -32,6 +32,8 @@ export const FormSelect = <T extends FieldValues>({
           render={({ field }) => (
             <Select
               {...field}
+              value={field.value === "" ? undefined : field.value}
+              onChange={(value) => field.onChange(value ?? "")}
               allowClear
               options={options}
               placeholder=""
