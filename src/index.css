@@ -13,3 +13,13 @@
   --color-jade-900: #045038;
   --color-jade-950: #012d20;
 }
+
+@theme {
+  --background-image-dot-pattern: radial-gradient(
+    circle,
+    #d1d5db 1px,
+    transparent 1px
+  );
+  --background-size-dot-sm: 16px 16px;
+  --background-size-dot-md: 22px 22px;
+}
