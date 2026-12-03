@@ -58,9 +58,6 @@ export const SidebarItem = ({
     : { Icon: null };
 
   const handleClick = () => {
-    if (hasChildren) {
-      setExpanded((prev) => !prev);
-    }
     navigate(itemPath);
   };
 
@@ -115,7 +112,12 @@ export const SidebarItem = ({
 
           {hasChildren && !collapsed && (
             <DownOutlined
-              className={`mr-3 ml-auto text-[10px] text-stone-400 transition-transform duration-200 ${
+              onClick={() => {
+                if (hasChildren) {
+                  setExpanded((prev) => !prev);
+                }
+              }}
+              className={`mr-3 ml-auto p-1 text-[10px] text-stone-400 transition-transform duration-200 ${
                 isOpen ? "rotate-0" : "-rotate-90"
               }`}
             />
