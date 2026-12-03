@@ -21,3 +21,9 @@ export interface IFormDate<T extends FieldValues> extends IFormFieldBase<T> {
   maxDate?: Dayjs;
   format?: string;
 }
+
+export interface IFormTextarea<
+  T extends FieldValues,
+> extends IFormFieldBase<T> {
+  maxLength?: number;
+}
