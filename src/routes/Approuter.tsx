@@ -6,6 +6,9 @@ import { Layout } from "@/components/Layout";
 import { Main } from "@/components/Main";
 import { Employees } from "@/pages/employees/Employees";
 import { Users } from "@/pages/users/Users";
+import { Area } from "@/pages/areas/Area";
+import { Organigram } from "@/pages/organigram/Organigram";
+import { Team } from "@/pages/teams/Team";
 
 export const Approuter = createBrowserRouter([
   {
@@ -29,7 +32,20 @@ export const Approuter = createBrowserRouter([
           },
           {
             path: "/organization",
-            element: <h1>uwu</h1>,
+            children: [
+              {
+                index: true,
+                element: <Organigram />,
+              },
+              {
+                path: "areas",
+                element: <Area />,
+              },
+            ],
+          },
+          {
+            path: "teams",
+            element: <Team />,
           },
           //   {
           //     path: "/employees/users",
