@@ -21,14 +21,8 @@ export const Employees = () => {
 
   const buttons: ITableButtons[] = [
     {
-      type: "default",
-      label: "Refrescar",
-      icon: resolveIcon("refresh")?.element,
-      onClick: getEmployees,
-    },
-    {
-      type: "default",
-      label: "Crear",
+      type: "primary",
+      label: "Registrar",
       icon: resolveIcon("add")?.element,
       items: [
         {
@@ -42,6 +36,12 @@ export const Employees = () => {
           onClick: () => {},
         },
       ],
+    },
+    {
+      type: "default",
+      label: "Refrescar",
+      icon: resolveIcon("refresh")?.element,
+      onClick: getEmployees,
     },
     {
       type: "default",
@@ -217,6 +217,7 @@ export const Employees = () => {
       <CustomTable
         enableSearch
         loading={loading}
+        filters
         data={employees?.items ?? []}
         columns={columns}
         pagination={pagination}
