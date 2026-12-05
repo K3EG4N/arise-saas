@@ -14,6 +14,7 @@ export interface ICustomTable<T> {
   customizable?: boolean;
   //   onFilter?: (values: FilterValues) => void;
   pagination?: IPagination;
+  placeholder?: string;
   onPaginationChange?: React.Dispatch<React.SetStateAction<IPagination>>;
   meta?: { page?: number; pageSize?: number; count?: number; total?: number };
   rowKey: (record: T, index: number) => string | number;

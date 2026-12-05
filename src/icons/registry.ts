@@ -5,9 +5,9 @@ import {
   SettingFilled,
   ReloadOutlined,
   PlusOutlined,
-  EditFilled,
   EditOutlined,
   DeleteOutlined,
+  UserOutlined,
   ZoomInOutlined,
 } from "@ant-design/icons";
 import type { ComponentType } from "react";
@@ -57,7 +57,8 @@ export type IconAlias =
   | "slider"
   | "male"
   | "female"
-  | "audit";
+  | "audit"
+  | "user";
 export type IconVariant = "solid" | "outline";
 
 interface IconEntry {
@@ -166,6 +167,11 @@ export const ICON_REGISTRY: Record<IconAlias, IconEntry> = {
   female: {
     outline: FemaleOutline,
     solid: FemaleOutline,
+    defaultVariant: "outline",
+  },
+  user: {
+    outline: UserOutlined,
+    solid: UserOutlined,
     defaultVariant: "outline",
   },
 };
