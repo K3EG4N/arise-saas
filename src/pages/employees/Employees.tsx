@@ -6,7 +6,6 @@ import { useEmployees } from "@/hooks/employee/useEmployees";
 import { usePagination } from "@/hooks/usePagination";
 import { resolveIcon } from "@/icons/resolveIcon";
 import { CreateEmployeeModal } from "./modals/CreateEmployeeModal";
-import { getAvatarColors, getInitials } from "@/utils/avatar";
 import { MenuDropdown } from "@/components/ui/MenuDropdown";
 import { EmployeeDescriptionModal } from "./modals/EmployeeDescriptionModal";
 import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
@@ -94,32 +93,21 @@ export const Employees = () => {
         dataIndex: "name",
         key: "name",
         width: 280,
-        render: (employee: IEmployees) => {
-          const hasPhoto = Boolean(employee.photo);
-          const colors = getAvatarColors(employee.name);
-
-          return (
-            <div className="flex items-center gap-3">
-              <Avatar
-                size={40}
-                shape="square"
-                draggable={false}
-                src={employee.photo || undefined}
-                className="shrink-0 rounded font-semibold"
-                style={
-                  hasPhoto
-                    ? undefined
-                    : { backgroundColor: colors.bg, color: colors.text }
-                }
-              >
-                {!hasPhoto && getInitials(employee.name)}
-              </Avatar>
-              <div className="flex flex-col gap-0.5">
-                <span className="truncate">{employee.name}</span>
-              </div>
+        render: (employee: IEmployees) => (
+          <div className="flex items-center gap-3">
+            <Avatar
+              size={36}
+              shape="square"
+              draggable={false}
+              src={employee.photo || undefined}
+              icon={resolveIcon("user")?.element}
+              className="border-jade-100! bg-jade-50! text-jade-600! shrink-0 rounded border text-lg"
+            />
+            <div className="flex flex-col gap-0.5">
+              <span className="truncate">{employee.name}</span>
             </div>
-          );
-        },
+          </div>
+        ),
       },
       {
         title: "Código",
@@ -216,6 +204,7 @@ export const Employees = () => {
 
       <CustomTable
         enableSearch
+        placeholder="Buscar por nombre o dni"
         loading={loading}
         filters
         data={employees?.items ?? []}

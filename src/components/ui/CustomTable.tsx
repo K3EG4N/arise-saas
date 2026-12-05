@@ -18,6 +18,7 @@ export const CustomTable = <T,>({
   onPaginationChange,
   meta,
   rowKey,
+  placeholder
 }: ICustomTable<T>) => {
   const PAGE_SIZE_OPTIONS = [15, 25, 50];
 
@@ -56,7 +57,7 @@ export const CustomTable = <T,>({
           ))}
         </Flex>
         <Flex gap={8} align="center">
-          {enableSearch && <CustomSearch onSearch={handleSearch} />}
+          {enableSearch && <CustomSearch onSearch={handleSearch} placeholder={placeholder}/>}
           {filters && (
             <Button icon={resolveIcon("filter")?.element}>Filtros</Button>
           )}

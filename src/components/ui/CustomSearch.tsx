@@ -10,6 +10,7 @@ interface ISearcher {
   hotkey?: string;
   onSearch?: (value: string) => void;
   collapsed?: boolean;
+  placeholder?: string;
   onExpandRequest?: () => void;
 }
 
@@ -20,6 +21,7 @@ export const CustomSearch = ({
   onSearch,
   collapsed,
   onExpandRequest,
+  placeholder,
 }: ISearcher) => {
   const ref = useRef<InputRef>(null);
 
@@ -43,8 +45,8 @@ export const CustomSearch = ({
         ref={ref}
         size={size}
         allowClear
-        prefix={<SearchOutlined className="text-base pr-1.5!" />}
-        placeholder={collapsed ? "" : "Buscar..."}
+        prefix={<SearchOutlined className="pr-1.5! text-base" />}
+        placeholder={collapsed ? "" : (placeholder ?? "Buscar...")}
         suffix={
           collapsed
             ? null
