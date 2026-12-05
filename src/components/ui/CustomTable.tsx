@@ -1,10 +1,13 @@
-import { Button, Flex } from "antd";
+import { Button, ConfigProvider, Flex } from "antd";
+import { useEffect, useRef } from "react";
 import { CustomSearch } from "./CustomSearch";
 import { DataTable } from "./DataTable";
 import { PaginationFooter } from "./PaginationFooter";
 import { resolveIcon } from "@/icons/resolveIcon";
 import { TableButton } from "./table/TableButtons";
 import type { ICustomTable } from "@/interfaces/ui/ICustomTable";
+
+const SEARCH_DELAY_MS = 400;
 
 export const CustomTable = <T,>({
   data,
@@ -33,8 +36,15 @@ export const CustomTable = <T,>({
     onPaginationChange?.((prev) => ({ ...prev, page: 0, pageSize: pageSize }));
   };
 
+  const searchTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(searchTimer.current), []);
+
   const handleSearch = (v?: string) => {
-    onPaginationChange?.((prev) => ({ ...prev, page: 0, search: v ?? "" }));
+    clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => {
+      onPaginationChange?.((prev) => ({ ...prev, page: 0, search: v ?? "" }));
+    }, SEARCH_DELAY_MS);
   };
 
   //   const handleFilter = (values: FilterValues) => {
@@ -70,12 +80,14 @@ export const CustomTable = <T,>({
       </Flex>
 
       <div className="mt-1.5 flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-stone-200 bg-white">
-        <DataTable
-          data={data ?? []}
-          columns={columns}
-          loading={loading}
-          rowKey={rowKey}
-        />
+        <ConfigProvider wave={{ disabled: true }}>
+          <DataTable
+            data={data ?? []}
+            columns={columns}
+            loading={loading}
+            rowKey={rowKey}
+          />
+        </ConfigProvider>
 
         <PaginationFooter
           pagination={tablePagination}

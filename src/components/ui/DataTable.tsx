@@ -30,11 +30,6 @@ const ALIGN_CLASS = {
 
 const SCROLL_GUTTER: CSSProperties = { scrollbarGutter: "stable" };
 
-const ROW_STYLE: CSSProperties = {
-  contentVisibility: "auto",
-  containIntrinsicSize: "auto 49px",
-};
-
 interface ColumnMeta<T> {
   key: string;
   col: DataTableColumn<T>;
@@ -86,10 +81,7 @@ interface RowProps<T> {
 }
 
 const DataTableRowInner = <T,>({ record, rowIndex, columns }: RowProps<T>) => (
-  <div
-    className="flex border-b border-stone-100 transition-colors last:border-b-0 hover:bg-stone-100"
-    style={ROW_STYLE}
-  >
+  <div className="flex border-b border-stone-100 last:border-b-0 hover:bg-stone-100">
     {columns.map(({ key, col, cellClassName, style }) => {
       const value = col.dataIndex
         ? (record as Record<string, unknown>)[col.dataIndex as string]
