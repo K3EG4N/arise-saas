@@ -1,14 +1,12 @@
 import { createBrowserRouter } from "react-router-dom";
-import { Home } from "@/pages/Home";
 import { Login } from "@/pages/Login";
-import { Dashboard } from "@/pages/dashboard/Dashboard";
 import { Layout } from "@/components/Layout";
 import { Main } from "@/components/Main";
 import { Employees } from "@/pages/employees/Employees";
-import { Users } from "@/pages/users/Users";
 import { Area } from "@/pages/areas/Area";
 import { Organigram } from "@/pages/organigram/Organigram";
 import { Team } from "@/pages/teams/Team";
+import { Position } from "@/pages/positions/Position";
 
 export const Approuter = createBrowserRouter([
   {
@@ -40,6 +38,10 @@ export const Approuter = createBrowserRouter([
               {
                 path: "areas",
                 element: <Area />,
+              },
+              {
+                path: "positions",
+                element: <Position />,
               },
             ],
           },

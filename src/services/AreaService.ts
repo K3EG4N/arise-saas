@@ -1,5 +1,6 @@
 import { httpClient } from "./api/axiosInstance";
 import type { IResult } from "@/interfaces/IRequest";
+import type { ISelectOptions } from "@/interfaces/ISelectOptions";
 import type { IPagedResult, IPagination } from "@/interfaces/IPagination";
 import type { IArea, ICreateArea, IUpdateArea } from "@/interfaces/areas/IArea";
 
@@ -26,9 +27,16 @@ const deleteArea = async (areaId: string) => {
   return response.data;
 };
 
+const getAreaOptions = async () => {
+  const response =
+    await httpClient.get<IResult<ISelectOptions[]>>("/area/options");
+  return response.data;
+};
+
 export const AreaService = {
   getAllAreas,
+  getAreaOptions,
   postCreateArea,
   putUpdateArea,
-  deleteArea
+  deleteArea,
 };
