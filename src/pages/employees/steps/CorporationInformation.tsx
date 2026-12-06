@@ -12,7 +12,7 @@ export const CorporationInformation = () => {
 
   return (
     <>
-      <FormItem>
+      {/* <FormItem>
         <Field label="Código de empleado" required>
           <Input
             placeholder=""
@@ -20,19 +20,19 @@ export const CorporationInformation = () => {
             disabled
           />
         </Field>
+      </FormItem> */}
+      <FormItem style={{ flex: 1 }}>
+        <Field label="Departamento">
+          <Select
+            allowClear
+            showSearch
+            options={departmentOptions}
+            placeholder=""
+            style={{ height: 34, width: "100%" }}
+          />
+        </Field>
       </FormItem>
       <Flex gap={16}>
-        <FormItem style={{ flex: 1 }}>
-          <Field label="Departamento">
-            <Select
-              allowClear
-              showSearch
-              options={departmentOptions}
-              placeholder=""
-              style={{ height: 34, width: "100%" }}
-            />
-          </Field>
-        </FormItem>
         <FormItem style={{ flex: 1 }}>
           <Field label="Área">
             <Select placeholder="" style={{ height: 34, width: "100%" }} />
@@ -65,7 +65,7 @@ export const CorporationInformation = () => {
                   countryOptions?.find((it) => it.value === nationality)
                     ?.description
                 }
-                style={{ width: "22%", height: 34 }}
+                style={{ width: "25%", height: 34 }}
                 readOnly
               />
               <Input style={{ width: "80%", height: 34 }} defaultValue="" />

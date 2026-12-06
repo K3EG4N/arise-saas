@@ -21,7 +21,7 @@ export const FormSelect = <T extends FieldValues>({
 
   return (
     <FormItem
-      style={{ flex: 1 }}
+      style={{ flex: 1, minWidth: 0 }}
       help={error ? <FieldFooterError message={error} /> : undefined}
       validateStatus={error ? "error" : undefined}
     >

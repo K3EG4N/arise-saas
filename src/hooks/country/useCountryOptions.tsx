@@ -19,7 +19,7 @@ export const useCountryOptions = () => {
       setCountryOptions(
         response.value?.map((country) => ({
           value: country.countryId,
-          label: `${country.name} - (${country.code})`,
+          label: country.name,
           description: country.phoneCode,
         })) ?? [],
       );

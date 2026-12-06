@@ -1,6 +1,7 @@
 import type { IPagedResult, IPagination } from "@/interfaces/IPagination";
 import type { IResult } from "@/interfaces/IRequest";
 import { httpClient } from "./api/axiosInstance";
+import type { ISelectOptions } from "@/interfaces/ISelectOptions";
 import type {
   ICreatePosition,
   IPosition,
@@ -35,7 +36,14 @@ const deletePosition = async (positionId: string) => {
   return response.data;
 };
 
+const getPositionOptions = async () => {
+  const response =
+    await httpClient.get<IResult<ISelectOptions[]>>("/position/options");
+  return response.data;
+};
+
 export const PositionService = {
+  getPositionOptions,
   getAllPositions,
   postCreatePosition,
   putUpdatePosition,
