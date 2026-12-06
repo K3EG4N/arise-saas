@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useApiRequest } from "../useApiRequest";
 import { CountryService } from "@/services/CountryService";
-import type { ISelect } from "@/interfaces/ISelectOptions";
+import type { ICountryOption } from "@/interfaces/country/ICountry";
 
 export const useCountryOptions = () => {
   const { execute } = useApiRequest();
-  const [countryOptions, setCountryOptions] = useState<ISelect[]>([]);
+  const [countryOptions, setCountryOptions] = useState<ICountryOption[]>([]);
 
   useEffect(() => {
     getAll();
@@ -20,7 +20,8 @@ export const useCountryOptions = () => {
         response.value?.map((country) => ({
           value: country.countryId,
           label: country.name,
-          description: country.phoneCode,
+          isoCode: country.code,
+          phoneCode: country.phoneCode,
         })) ?? [],
       );
     }

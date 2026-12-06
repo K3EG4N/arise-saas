@@ -36,9 +36,11 @@ const deletePosition = async (positionId: string) => {
   return response.data;
 };
 
-const getPositionOptions = async () => {
-  const response =
-    await httpClient.get<IResult<ISelectOptions[]>>("/position/options");
+const getPositionOptions = async (areaId?: string, signal?: AbortSignal) => {
+  const response = await httpClient.get<IResult<ISelectOptions[]>>(
+    "/position/options",
+    { params: { areaId }, signal },
+  );
   return response.data;
 };
 

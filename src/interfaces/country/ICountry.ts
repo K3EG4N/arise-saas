@@ -4,3 +4,10 @@ export interface ICountry {
   code: string;
   phoneCode?: string;
 }
+
+export interface ICountryOption {
+  value: string;
+  label: string;
+  isoCode: string;
+  phoneCode?: string;
+}

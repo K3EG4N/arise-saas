@@ -27,9 +27,11 @@ const deleteArea = async (areaId: string) => {
   return response.data;
 };
 
-const getAreaOptions = async () => {
-  const response =
-    await httpClient.get<IResult<ISelectOptions[]>>("/area/options");
+const getAreaOptions = async (departmentId?: string, signal?: AbortSignal) => {
+  const response = await httpClient.get<IResult<ISelectOptions[]>>(
+    "/area/options",
+    { params: { departmentId }, signal },
+  );
   return response.data;
 };
 
