@@ -10,6 +10,8 @@ export interface IFormFieldBase<T extends FieldValues> {
 
 export interface IFormInput<T extends FieldValues> extends IFormFieldBase<T> {
   maxLength?: number;
+  onBlur?: () => void;
+  success?: boolean;
 }
 
 export interface IFormSelect<T extends FieldValues> extends IFormFieldBase<T> {

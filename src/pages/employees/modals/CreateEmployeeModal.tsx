@@ -9,6 +9,7 @@ import {
 } from "@/schemas/employee.schema";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEmployeeDniValidation } from "@/hooks/employee/useEmployeeDniValidation";
 
 export const CreateEmployeeModal = ({
   open,
@@ -31,6 +32,12 @@ export const CreateEmployeeModal = ({
       apellidoPaterno: "",
     },
   });
+  const {
+    validateDni,
+    resetDniCache,
+    loading: dniLoading,
+    isDniAvailable,
+  } = useEmployeeDniValidation(methods);
 
   const steps = [
     {
@@ -63,7 +70,13 @@ export const CreateEmployeeModal = ({
   const renderStepContent = () => {
     switch (currentStep) {
       case 0:
-        return <PersonalInformation />;
+        return (
+          <PersonalInformation
+            onDniBlur={validateDni}
+            dniLoading={dniLoading}
+            isDniAvailable={isDniAvailable}
+          />
+        );
       case 1:
         return <CorporationInformation />;
       case 2:
@@ -87,6 +100,7 @@ export const CreateEmployeeModal = ({
       }}
       afterClose={() => {
         methods.reset();
+        resetDniCache();
         setCurrentStep(0);
       }}
     >

@@ -4,8 +4,8 @@ export const personalInfoSchema = z.object({
   dni: z
     .string()
     .min(1, { error: "Campo requerido" })
-    .min(8, { error: "El dni debe tener 8 dígitos." })
-    .max(8, { error: "El dni debe tener como máximo 8 dígitos." }),
+    .regex(/^\d*$/, { error: "El dni solo debe contener números." })
+    .length(8, { error: "El dni debe tener 8 dígitos." }),
   primerNombre: z.string().min(1, { error: "Campo requerido" }).max(50, {
     error: "El campo debe tener como máximo 50 caracteres.",
   }),

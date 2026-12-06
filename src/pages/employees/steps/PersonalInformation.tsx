@@ -5,7 +5,17 @@ import { FormSelect } from "@/components/ui/form/FormSelect";
 import { FormDate } from "@/components/ui/form/FormDate";
 import type { EmployeeFormValues } from "@/schemas/employee.schema";
 
-export const PersonalInformation = () => {
+interface IPersonalInformation {
+  onDniBlur: () => void;
+  dniLoading: boolean;
+  isDniAvailable: boolean;
+}
+
+export const PersonalInformation = ({
+  onDniBlur,
+  dniLoading,
+  isDniAvailable,
+}: IPersonalInformation) => {
   const GENDER_OPTIONS = [
     { value: "male", label: "Masculino" },
     { value: "female", label: "Femenino" },
@@ -24,7 +34,9 @@ export const PersonalInformation = () => {
             name="dni"
             label="Dni"
             maxLength={8}
-            loading={false}
+            loading={dniLoading}
+            onBlur={onDniBlur}
+            success={isDniAvailable}
           />
           <FormSelect<EmployeeFormValues>
             required
