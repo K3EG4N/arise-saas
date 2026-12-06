@@ -7,6 +7,7 @@ import { Area } from "@/pages/areas/Area";
 import { Organigram } from "@/pages/organigram/Organigram";
 import { Team } from "@/pages/teams/Team";
 import { Position } from "@/pages/positions/Position";
+import { Department } from "@/pages/departments/Department";
 
 export const Approuter = createBrowserRouter([
   {
@@ -34,6 +35,10 @@ export const Approuter = createBrowserRouter([
               {
                 index: true,
                 element: <Organigram />,
+              },
+              {
+                path: "departments",
+                element: <Department />,
               },
               {
                 path: "areas",
