@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Avatar, Tag } from "antd";
+import { Avatar } from "antd";
 import { CustomTable } from "@/components/ui/CustomTable";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useEmployees } from "@/hooks/employee/useEmployees";
@@ -163,17 +163,29 @@ export const Employees = () => {
         dataIndex: "status",
         key: "status",
         render: (employee: IEmployees) => (
-          <Tag
-            color={
-              employee.statusCode === "PEN"
-                ? "warning"
-                : employee.statusCode === "INA"
-                  ? "error"
-                  : "success"
-            }
-          >
-            {employee.status}
-          </Tag>
+          <div className="flex items-center justify-center gap-1.5">
+            <div
+              className={`mr-1 size-1.5 rounded-full ${
+                employee.statusCode === "PEN"
+                  ? "bg-yellow-500"
+                  : employee.statusCode === "INA"
+                    ? "bg-red-500"
+                    : "bg-green-500"
+              } inline-block`}
+            />
+            <span>{employee.status}</span>
+          </div>
+          //   <Tag
+          //     color={
+          //       employee.statusCode === "PEN"
+          //         ? "warning"
+          //         : employee.statusCode === "INA"
+          //           ? "error"
+          //           : "success"
+          //     }
+          //   >
+          //     {employee.status}
+          //   </Tag>
         ),
       },
       {
