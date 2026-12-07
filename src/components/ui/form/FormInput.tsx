@@ -1,9 +1,9 @@
+import FormItem from "antd/es/form/FormItem";
 import { Controller, useFormContext, type FieldValues } from "react-hook-form";
 import { Input } from "antd";
 import { FieldFooterError } from "../FieldFooterError";
 import { Field } from "../Field";
 import { CheckOutlined, Loading3QuartersOutlined } from "@ant-design/icons";
-import FormItem from "antd/es/form/FormItem";
 import type { IFormInput } from "@/interfaces/ui/IFormItems";
 
 export function FormInput<T extends FieldValues>({
@@ -14,6 +14,7 @@ export function FormInput<T extends FieldValues>({
   maxLength,
   onBlur,
   success,
+  type = "text",
 }: IFormInput<T>) {
   const {
     control,
@@ -21,6 +22,7 @@ export function FormInput<T extends FieldValues>({
   } = useFormContext<T>();
 
   const error = errors[name]?.message as string | undefined;
+  const InputComponent = type === "password" ? Input.Password : Input;
 
   return (
     <FormItem
@@ -33,7 +35,7 @@ export function FormInput<T extends FieldValues>({
           name={name}
           control={control}
           render={({ field }) => (
-            <Input
+            <InputComponent
               {...field}
               onBlur={() => {
                 field.onBlur();
