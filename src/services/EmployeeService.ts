@@ -1,5 +1,6 @@
 import { httpClient } from "./api/axiosInstance";
 import type {
+  ICreateEmployee,
   ICreateEmployeeRequest,
   IEmployees,
   IEmployeesStatistics,
@@ -8,6 +9,7 @@ import type {
 import type { IBaseResponse } from "@/interfaces/IBaseResponse";
 import type { ICurrentUser } from "@/interfaces/IAuth";
 import type { IResult } from "@/interfaces/IRequest";
+import { toFormData } from "@/utils/formData";
 import type { IPagedResult, IPagination } from "@/interfaces/IPagination";
 
 const getAllEmployees = async (filter: IPagination, signal?: AbortSignal) => {
@@ -31,6 +33,14 @@ const validateEmployeeDni = async (dni: string) => {
 const getEmployeesStatistics = async () => {
   const response = await httpClient.get<IResult<IEmployeesStatistics>>(
     "/employee/statistics",
+  );
+  return response.data;
+};
+
+const postCreateEmployee = async (data: ICreateEmployee) => {
+  const response = await httpClient.post<IResult<IEmployees>>(
+    "/employee",
+    toFormData({ ...data }),
   );
   return response.data;
 };
@@ -59,6 +69,7 @@ export const EmployeeService = {
   validateEmployeeDni,
   getEmployeesStatistics,
   GetEmployeeByUserId,
+  postCreateEmployee,
   CreateEmployee,
   UpdateEmployee,
   //   GetUnassignedEmployees,

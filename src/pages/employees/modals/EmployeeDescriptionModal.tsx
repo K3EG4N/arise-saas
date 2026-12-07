@@ -1,4 +1,4 @@
-import { Avatar, Modal, Tag } from "antd";
+import { Avatar, Image, Modal, Tag } from "antd";
 import type { IEmployeeDetailModal } from "@/interfaces/employee/IEmployee";
 import {
   BankOutlined,
@@ -14,37 +14,35 @@ import {
   UserOutlined,
   MailOutlined,
 } from "@ant-design/icons";
-import { getAvatarColors, getInitials } from "@/utils/avatar";
+import { resolveIcon } from "@/icons/resolveIcon";
 
 export const EmployeeDescriptionModal = ({
   open,
   onClose,
   employee,
 }: IEmployeeDetailModal) => {
-  const hasPhoto = Boolean(employee?.photo);
-  const colors = getAvatarColors(employee?.name ?? "");
-
   return (
     <Modal open={open} centered width={680} footer={null} onCancel={onClose}>
       <div className="flex items-center gap-4">
-        <Avatar
-          size={112}
-          shape="square"
-          draggable={false}
-          src={employee?.photo || undefined}
-          className="shrink-0 rounded font-semibold"
-          style={
-            hasPhoto
-              ? undefined
-              : {
-                  backgroundColor: colors.bg,
-                  color: colors.text,
-                  fontSize: "50px",
-                }
-          }
-        >
-          {!hasPhoto && getInitials(employee?.name ?? "")}
-        </Avatar>
+        {employee?.photo ? (
+          <Image
+            width={112}
+            height={112}
+            src={employee.photo}
+            alt={employee.name}
+            draggable={false}
+            rootClassName="shrink-0"
+            className="rounded object-cover"
+          />
+        ) : (
+          <Avatar
+            size={112}
+            shape="square"
+            draggable={false}
+            icon={resolveIcon("user")?.element}
+            className="border-jade-100! bg-jade-50! text-jade-600! shrink-0 rounded border text-5xl!"
+          />
+        )}
         <div>
           <p className="text-[22px] font-medium">{employee?.name}</p>
           <p className="text-sm text-gray-500">{employee?.position}</p>

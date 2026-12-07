@@ -1,9 +1,9 @@
+import FormItem from "antd/es/form/FormItem";
 import { Controller, useFormContext, type FieldValues } from "react-hook-form";
 import { Input } from "antd";
 import { FieldFooterError } from "../FieldFooterError";
 import { Field } from "../Field";
-import { Loading3QuartersOutlined } from "@ant-design/icons";
-import FormItem from "antd/es/form/FormItem";
+import { CheckOutlined, Loading3QuartersOutlined } from "@ant-design/icons";
 import type { IFormInput } from "@/interfaces/ui/IFormItems";
 
 export function FormInput<T extends FieldValues>({
@@ -12,6 +12,9 @@ export function FormInput<T extends FieldValues>({
   required,
   loading,
   maxLength,
+  onBlur,
+  success,
+  type = "text",
 }: IFormInput<T>) {
   const {
     control,
@@ -19,6 +22,7 @@ export function FormInput<T extends FieldValues>({
   } = useFormContext<T>();
 
   const error = errors[name]?.message as string | undefined;
+  const InputComponent = type === "password" ? Input.Password : Input;
 
   return (
     <FormItem
@@ -31,14 +35,20 @@ export function FormInput<T extends FieldValues>({
           name={name}
           control={control}
           render={({ field }) => (
-            <Input
+            <InputComponent
               {...field}
+              onBlur={() => {
+                field.onBlur();
+                onBlur?.();
+              }}
               style={{ height: 34 }}
               disabled={loading}
               maxLength={maxLength}
               suffix={
                 loading ? (
                   <Loading3QuartersOutlined className="animate-spin" />
+                ) : success && !error ? (
+                  <CheckOutlined className="text-jade-600!" />
                 ) : null
               }
             />

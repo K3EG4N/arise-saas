@@ -10,10 +10,16 @@ export interface IFormFieldBase<T extends FieldValues> {
 
 export interface IFormInput<T extends FieldValues> extends IFormFieldBase<T> {
   maxLength?: number;
+  onBlur?: () => void;
+  success?: boolean;
+  type?: "text" | "password";
 }
 
 export interface IFormSelect<T extends FieldValues> extends IFormFieldBase<T> {
   options: { value: string; label: string }[];
+  mode?: "multiple";
+  disabled?: boolean;
+  onChange?: (value: string | string[]) => void;
 }
 
 export interface IFormDate<T extends FieldValues> extends IFormFieldBase<T> {

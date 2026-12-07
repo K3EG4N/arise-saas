@@ -11,6 +11,9 @@ export const FormSelect = <T extends FieldValues>({
   options,
   required,
   loading,
+  mode,
+  disabled,
+  onChange,
 }: IFormSelect<T>) => {
   const {
     control,
@@ -21,7 +24,7 @@ export const FormSelect = <T extends FieldValues>({
 
   return (
     <FormItem
-      style={{ flex: 1 }}
+      style={{ flex: 1, minWidth: 0 }}
       help={error ? <FieldFooterError message={error} /> : undefined}
       validateStatus={error ? "error" : undefined}
     >
@@ -32,13 +35,23 @@ export const FormSelect = <T extends FieldValues>({
           render={({ field }) => (
             <Select
               {...field}
+              mode={mode}
               value={field.value === "" ? undefined : field.value}
-              onChange={(value) => field.onChange(value ?? "")}
+              onChange={(value) => {
+                const next = value ?? (mode === "multiple" ? [] : "");
+                field.onChange(next);
+                onChange?.(next);
+              }}
               allowClear
+              showSearch={{ optionFilterProp: "label" }}
               options={options}
+              labelRender={({ value, label }) =>
+                options.some((option) => option.value === value) ? label : null
+              }
               placeholder=""
-              style={{ height: 34, width: "100%" }}
-              disabled={loading}
+              style={{ minHeight: 34, width: "100%" }}
+              loading={loading}
+              disabled={loading || disabled}
             />
           )}
         />
