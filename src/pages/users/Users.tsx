@@ -1,72 +1,74 @@
-import {
-  Table,
-  useRenderIcon,
-  type IColumn,
-  type ITableButtons,
-} from "arise-ui";
-import type { IUser } from "./interfaces/IUser";
+import { useMemo } from "react";
 import { useListUsers } from "./hooks/useListUsers";
-import { CreateUser } from "./components/CreateUser";
-import { useState } from "react";
+import { CustomTable } from "@/components/ui/CustomTable";
+import { resolveIcon } from "@/icons/resolveIcon";
+import { PageHeader } from "@/components/ui/PageHeader";
+import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
 
 export const Users = () => {
-  const { getIconByName } = useRenderIcon();
   const { loading, users, getUsers } = useListUsers();
-  const [openCreate, setOpenCreate] = useState(false);
 
-  const columns: IColumn<IUser>[] = [
+  const columns = useMemo(
+    () => [
+      {
+        title: "#",
+        key: "index",
+        width: 70,
+        align: "center" as const,
+        render: (_record: unknown, index: number) => index + 1,
+      },
+      {
+        title: "Email",
+        dataIndex: "email",
+        key: "email",
+      },
+      {
+        title: "Username",
+        dataIndex: "username",
+        key: "username",
+      },
+      {
+        title: "Código de empleado",
+        dataIndex: "employeeCode",
+        key: "employeeCode",
+      },
+    ],
+    [],
+  );
+
+  const buttons: ITableButtons[] = [
     {
-      id: 1,
-      name: "Dni",
-      field: "dni",
+      type: "primary",
+      label: "Registrar",
+      icon: resolveIcon("add")?.element,
+      onClick: () => {},
     },
     {
-      id: 2,
-      name: "Username",
-      field: "username",
-    },
-    {
-      id: 3,
-      name: "Email",
-      field: "email",
-    },
-    {
-      id: 4,
-      name: "Employee Code",
-      field: "employeeCode",
+      label: "Refrescar",
+      icon: resolveIcon("refresh")?.element,
+      onClick: getUsers,
     },
   ];
 
-  const buttons: ITableButtons = {
-    left: [
-      {
-        label: "Refresh",
-        icon: getIconByName("refresh")?.icon,
-        onClick: getUsers,
-      },
-      {
-        label: "Create",
-        icon: getIconByName("add")?.icon,
-        onClick: () => setOpenCreate(true),
-      },
-    ],
-  };
-
   return (
-    <section className="flex h-full flex-col">
-      <h1 className="text-2xl font-medium">Users</h1>
-      <span className="text-sm">
-        See all users of your work and make changes
-      </span>
+    <section className="flex h-full min-h-0 w-full flex-col gap-4">
+      <PageHeader
+        title="Usuarios"
+        description="Administre los usuarios de la organización"
+        breadcrumbItems={[
+          {
+            title: "Usuarios",
+          },
+        ]}
+      />
 
-      <CreateUser isOpen={openCreate} onClose={() => setOpenCreate(false)} />
-
-      <Table
-        hasSearch
-        isLoading={loading}
+      <CustomTable
+        enableSearch
+        loading={false}
         columns={columns}
         data={users?.data || []}
         buttons={buttons}
+        rowKey={(t) => t.userId}
       />
     </section>
   );
