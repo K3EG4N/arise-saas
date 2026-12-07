@@ -54,6 +54,29 @@ export interface IEmployeeDetailModal extends IDisclosure {
   employee: IEmployees | undefined;
 }
 
+export interface ICreateEmployee {
+  dni: string;
+  firstName: string;
+  middleName?: string;
+  paternalLastName: string;
+  maternalLastName?: string;
+  gender: number;
+  birthDate: string;
+  areaId: string;
+  departmentId: string;
+  positionId: string;
+  countryId: string;
+  phoneCountryId?: string;
+  phone?: string;
+  supervisorId?: string;
+  hireDate: string;
+  terminationDate?: string;
+  email: string;
+  password: string;
+  roleId: string;
+  photo?: File;
+}
+
 // export interface ICreateEmployeeRequest {
 //   name: string;
 //   lastName: string;
