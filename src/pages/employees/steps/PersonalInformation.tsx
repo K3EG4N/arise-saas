@@ -1,4 +1,7 @@
+import { useState } from "react";
+import { Controller, useFormContext } from "react-hook-form";
 import { DropZone } from "@/components/ui/Dropzone";
+import { ImageCropModal } from "@/components/ui/ImageCropModal";
 import { Flex } from "antd";
 import { FormInput } from "@/components/ui/form/FormInput";
 import { FormSelect } from "@/components/ui/form/FormSelect";
@@ -16,17 +19,36 @@ export const PersonalInformation = ({
   dniLoading,
   isDniAvailable,
 }: IPersonalInformation) => {
+  const { control, setValue } = useFormContext<EmployeeFormValues>();
+  const [imageToCrop, setImageToCrop] = useState<string>();
+
+  const closeCrop = () => {
+    if (imageToCrop) URL.revokeObjectURL(imageToCrop);
+    setImageToCrop(undefined);
+  };
+
   const GENDER_OPTIONS = [
-    { value: "male", label: "Masculino" },
-    { value: "female", label: "Femenino" },
-    { value: "other", label: "Otro" },
+    { value: "0", label: "Masculino" },
+    { value: "1", label: "Femenino" },
+    { value: "2", label: "Otro" },
   ];
 
   return (
     <>
       <Flex gap={16}>
         <div className="h-54.5 flex-1">
-          <DropZone type="image" />
+          <Controller
+            name="foto"
+            control={control}
+            render={({ field }) => (
+              <DropZone
+                type="image"
+                preview={field.value || undefined}
+                onSelect={(file) => setImageToCrop(URL.createObjectURL(file))}
+                onRemove={() => field.onChange("")}
+              />
+            )}
+          />
         </div>
         <Flex vertical style={{ flex: 1 }}>
           <FormInput<EmployeeFormValues>
@@ -73,6 +95,15 @@ export const PersonalInformation = ({
           label="Apellido materno"
         />
       </Flex>
+      <ImageCropModal
+        open={!!imageToCrop}
+        image={imageToCrop}
+        onCancel={closeCrop}
+        onConfirm={(dataUrl) => {
+          setValue("foto", dataUrl);
+          closeCrop();
+        }}
+      />
     </>
   );
 };

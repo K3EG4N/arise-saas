@@ -231,6 +231,7 @@ export const Employees = () => {
       <CreateEmployeeModal
         open={openCreate}
         onCancel={() => setOpenCreate(false)}
+        reload={getEmployees}
       />
 
       <EmployeeDescriptionModal

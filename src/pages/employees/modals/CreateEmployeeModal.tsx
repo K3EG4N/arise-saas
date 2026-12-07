@@ -5,19 +5,25 @@ import { CorporationInformation } from "../steps/CorporationInformation";
 import { AuthInformation } from "../steps/AuthInformation";
 import {
   employeeSchema,
+  stepFields,
   type EmployeeFormValues,
 } from "@/schemas/employee.schema";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEmployeeDniValidation } from "@/hooks/employee/useEmployeeDniValidation";
+import { useCreateEmployee } from "@/hooks/employee/useCreateEmployee";
+import { dataUrlToFile } from "@/utils/cropImage";
 
 export const CreateEmployeeModal = ({
   open,
   onCancel,
+  reload,
 }: {
   open: boolean;
   onCancel: () => void;
+  reload?: () => void;
 }) => {
+  const { createEmployee, loading: creating } = useCreateEmployee();
   const [currentStep, setCurrentStep] = useState(0);
   const methods = useForm<EmployeeFormValues>({
     resolver: zodResolver(employeeSchema),
@@ -30,8 +36,67 @@ export const CreateEmployeeModal = ({
       fechaNacimiento: "",
       apellidoMaterno: "",
       apellidoPaterno: "",
+      foto: "",
+      departamentoId: "",
+      areaId: "",
+      puestoId: "",
+      nacionalidadId: "",
+      telefonoPaisId: "",
+      telefono: "",
+      supervisorId: "",
+      fechaInicioContrato: "",
+      fechaFinContrato: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      rolId: "",
     },
   });
+
+  const isLastStep = currentStep === Object.keys(stepFields).length - 1;
+
+  const onSubmit = methods.handleSubmit((values) =>
+    createEmployee(
+      {
+        dni: values.dni,
+        firstName: values.primerNombre,
+        middleName: values.segundoNombre || undefined,
+        paternalLastName: values.apellidoPaterno,
+        maternalLastName: values.apellidoMaterno || undefined,
+        gender: Number(values.genero),
+        birthDate: values.fechaNacimiento,
+        areaId: values.areaId,
+        departmentId: values.departamentoId,
+        positionId: values.puestoId,
+        countryId: values.nacionalidadId,
+        phoneCountryId: values.telefonoPaisId || undefined,
+        phone: values.telefono || undefined,
+        supervisorId: values.supervisorId || undefined,
+        hireDate: values.fechaInicioContrato,
+        terminationDate: values.fechaFinContrato || undefined,
+        email: values.email,
+        password: values.password,
+        roleId: values.rolId,
+        photo: values.foto
+          ? dataUrlToFile(values.foto, `${values.dni}.jpg`)
+          : undefined,
+      },
+      () => {
+        reload?.();
+        onCancel();
+      },
+    ),
+  );
+
+  const handleNext = async () => {
+    const isValid = await methods.trigger(stepFields[currentStep]);
+    if (!isValid) return;
+    if (isLastStep) {
+      await onSubmit();
+      return;
+    }
+    setCurrentStep(currentStep + 1);
+  };
   const {
     validateDni,
     resetDniCache,
@@ -67,35 +132,28 @@ export const CreateEmployeeModal = ({
     },
   };
 
-  const renderStepContent = () => {
-    switch (currentStep) {
-      case 0:
-        return (
-          <PersonalInformation
-            onDniBlur={validateDni}
-            dniLoading={dniLoading}
-            isDniAvailable={isDniAvailable}
-          />
-        );
-      case 1:
-        return <CorporationInformation />;
-      case 2:
-        return <AuthInformation />;
-    }
-  };
+  const stepContents = [
+    <PersonalInformation
+      onDniBlur={validateDni}
+      dniLoading={dniLoading}
+      isDniAvailable={isDniAvailable}
+    />,
+    <CorporationInformation />,
+    <AuthInformation />,
+  ];
 
   return (
     <Modal
       open={open}
       centered
       onCancel={onCancel}
-      onOk={() => setCurrentStep(currentStep + 1)}
-      okText="Siguiente"
+      onOk={handleNext}
+      okText={isLastStep ? "Registrar" : "Siguiente"}
       width={550}
       cancelText="Anterior"
-      okButtonProps={{ disabled: currentStep === 2 }}
+      confirmLoading={creating}
       cancelButtonProps={{
-        disabled: currentStep === 0,
+        disabled: currentStep === 0 || creating,
         onClick: () => setCurrentStep(currentStep - 1),
       }}
       afterClose={() => {
@@ -119,7 +177,13 @@ export const CreateEmployeeModal = ({
       </div>
 
       <FormProvider {...methods}>
-        <Form layout="vertical">{renderStepContent()}</Form>
+        <Form layout="vertical">
+          {stepContents.map((content, index) => (
+            <div key={index} hidden={index !== currentStep}>
+              {content}
+            </div>
+          ))}
+        </Form>
       </FormProvider>
     </Modal>
   );
