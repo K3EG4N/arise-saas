@@ -48,3 +48,5 @@ Modals build `useForm` with `zodResolver(schema)` (or `useFormValidation(schema)
 - `AuthProvider` decodes the JWT `sub` and loads the current user through `EmployeeService.GetEmployeeByUserId`. Access it with `useAuthContext` (`src/hooks/context/`).
 - Theme (light/dark) toggles the `dark` class on `<html>` and is saved in localStorage.
 - Tailwind theme tokens (the `jade-*` brand palette, dot-pattern backgrounds) are defined in `src/index.css` under `@theme`.
+
+dont add comments

@@ -4,7 +4,6 @@ import { useApiRequest } from "../useApiRequest";
 import { useAbortController } from "../useAbortControler";
 import type { ISelect } from "@/interfaces/ISelectOptions";
 
-/** Lista los puestos del área indicada; sin área no consulta al backend. */
 export const usePositionOptions = (areaId?: string) => {
   const { execute, loading } = useApiRequest();
   const { getSignal, abort } = useAbortController();

@@ -8,10 +8,6 @@ interface IAreaOptionsFilter {
   departmentId?: string;
 }
 
-/**
- * Sin filtro lista todas las áreas. Con filtro solo lista las del
- * departamento indicado y, mientras no haya departamento, no consulta al backend.
- */
 export const useAreaOptions = (filter?: IAreaOptionsFilter) => {
   const { execute, loading } = useApiRequest();
   const { getSignal, abort } = useAbortController();
