@@ -27,11 +27,10 @@ export const CorporationInformation = () => {
   const { areaOptions, loading: loadingAreas } = useAreaOptions({
     departmentId: departmentId || undefined,
   });
-  const { positionOptions, loading: loadingPositions } = usePositionOptions(
-    areaId || undefined,
-  );
+  const { positionOptions, loading: loadingPositions } = usePositionOptions({
+    areaId: areaId || undefined,
+  });
   const { countryOptions } = useCountryOptions();
-
 
   const handleDepartmentChange = () => {
     setValue("areaId", "");

@@ -8,15 +8,30 @@ import { resolveIcon } from "@/icons/resolveIcon";
 import { CreateEmployeeModal } from "./modals/CreateEmployeeModal";
 import { MenuDropdown } from "@/components/ui/MenuDropdown";
 import { EmployeeDescriptionModal } from "./modals/EmployeeDescriptionModal";
+import { useDepartmentOptions } from "@/hooks/department/useDepartmentOptions";
+import { useAreaOptions } from "@/hooks/areas/useAreaOptions";
+import { usePositionOptions } from "@/hooks/position/usePositionOptions";
 import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
 import type { IEmployees } from "@/interfaces/employee/IEmployee";
+import type {
+  FilterValue,
+  FilterValues,
+  IFilterDefinition,
+} from "@/interfaces/ui/IFilters";
 
 export const Employees = () => {
-  const { pagination, setPagination } = usePagination();
-  const { employees, getEmployees, loading } = useEmployees(pagination);
+  const [filterValues, setFilterValues] = useState<FilterValues>({});
   const [openCreate, setOpenCreate] = useState(false);
   const [openDetail, setOpenDetail] = useState(false);
   const [employee, setEmployee] = useState<IEmployees>();
+  const { departmentOptions } = useDepartmentOptions();
+  const { areaOptions } = useAreaOptions();
+  const { positionOptions } = usePositionOptions();
+  const { pagination, setPagination } = usePagination();
+  const { employees, getEmployees, loading } = useEmployees(
+    pagination,
+    filterValues,
+  );
 
   const buttons: ITableButtons[] = [
     {
@@ -200,6 +215,55 @@ export const Employees = () => {
     [],
   );
 
+  const filters: IFilterDefinition[] = [
+    {
+      key: "genders",
+      label: "Género",
+      options: [
+        { value: "Female", label: "Femenino" },
+        { value: "Male", label: "Masculino" },
+      ],
+    },
+    {
+      key: "status",
+      label: "Estado",
+      options: [
+        { value: "ACT", label: "Activo" },
+        { value: "PEN", label: "Pendiente" },
+        { value: "INA", label: "Inactivo" },
+      ],
+    },
+    {
+      key: "birthDate",
+      label: "Fecha de nacimiento",
+      type: "dateRange",
+    },
+    {
+      key: "departmentId",
+      label: "Departamento",
+      options: departmentOptions,
+    },
+    {
+      key: "areaId",
+      label: "Área",
+      options: areaOptions,
+    },
+    {
+      key: "positionId",
+      label: "Puesto",
+      options: positionOptions,
+    },
+  ];
+
+  //   const isFiltering =
+  //     !!pagination.search ||
+  //     Object.values(filterValues).some((v) => v && v.length > 0);
+
+  const handleFilterChange = (key: string, value: FilterValue | undefined) => {
+    setFilterValues((prev) => ({ ...prev, [key]: value }));
+    setPagination((prev) => ({ ...prev, page: 0 }));
+  };
+
   return (
     <section className="flex h-full min-h-0 w-full flex-col gap-4">
       <PageHeader
@@ -218,7 +282,14 @@ export const Employees = () => {
         enableSearch
         placeholder="Buscar por nombre o dni"
         loading={loading}
-        filters
+        filters={{
+          definitions: filters,
+          values: filterValues,
+          onChange: handleFilterChange,
+        }}
+        // emptyText={
+        //   isFiltering ? "Ningún empleado coincide con los filtros." : undefined
+        // }
         data={employees?.items ?? []}
         columns={columns}
         pagination={pagination}

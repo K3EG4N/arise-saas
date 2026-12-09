@@ -1,13 +1,17 @@
 import { Button, ConfigProvider, Flex } from "antd";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CustomSearch } from "./CustomSearch";
 import { DataTable } from "./DataTable";
 import { PaginationFooter } from "./PaginationFooter";
 import { resolveIcon } from "@/icons/resolveIcon";
 import { TableButton } from "./table/TableButtons";
+import { FilterToggleButton } from "./filters/FilterToggleButton";
+import { FilterBar } from "./filters/FilterBar";
+import { countActiveFilters } from "@/interfaces/ui/IFilters";
 import type { ICustomTable } from "@/interfaces/ui/ICustomTable";
 
 const SEARCH_DELAY_MS = 400;
+const PAGE_SIZE_OPTIONS = [15, 25, 50];
 
 export const CustomTable = <T,>({
   data,
@@ -21,9 +25,12 @@ export const CustomTable = <T,>({
   onPaginationChange,
   meta,
   rowKey,
-  placeholder
+  placeholder,
+  emptyText,
 }: ICustomTable<T>) => {
-  const PAGE_SIZE_OPTIONS = [15, 25, 50];
+  const [showFilters, setShowFilters] = useState(false);
+
+  const activeFilters = filters ? countActiveFilters(filters.values) : 0;
 
   const handlePageChange = (page: number, pageSize?: number) => {
     onPaginationChange?.((prev) => ({
@@ -48,10 +55,6 @@ export const CustomTable = <T,>({
     }, SEARCH_DELAY_MS);
   };
 
-  //   const handleFilter = (values: FilterValues) => {
-  //     onPaginationChange?.((prev) => ({ ...prev, page: 0, ...values }));
-  //   };
-
   const tablePagination = {
     current: meta?.page ?? 1,
     pageSize: meta?.pageSize ?? pagination?.pageSize ?? 10,
@@ -67,18 +70,23 @@ export const CustomTable = <T,>({
           ))}
         </Flex>
         <Flex gap={8} align="center">
-          {enableSearch && <CustomSearch onSearch={handleSearch} placeholder={placeholder}/>}
+          {enableSearch && (
+            <CustomSearch onSearch={handleSearch} placeholder={placeholder} />
+          )}
           {filters && (
-            <Button icon={resolveIcon("filter")?.element}>Filtros</Button>
+            <FilterToggleButton
+              open={showFilters}
+              activeCount={activeFilters}
+              onToggle={() => setShowFilters((v) => !v)}
+            />
           )}
           {customizable && (
             <Button icon={resolveIcon("slider")?.element}>Columnas</Button>
           )}
-          {/* {filters && filters.length > 0 && (
-            <TableFilter filters={filters} onApply={handleFilter} />
-          )} */}
         </Flex>
       </Flex>
+
+      {filters && <FilterBar {...filters} visible={showFilters} />}
 
       <div className="mt-1.5 flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-stone-200 bg-white">
         <ConfigProvider wave={{ disabled: true }}>
@@ -87,6 +95,7 @@ export const CustomTable = <T,>({
             columns={columns}
             loading={loading}
             rowKey={rowKey}
+            emptyText={emptyText}
           />
         </ConfigProvider>
 

@@ -1,22 +1,24 @@
 import { httpClient } from "./api/axiosInstance";
 import type {
   ICreateEmployee,
-  ICreateEmployeeRequest,
+  IEmployeeFilter,
   IEmployees,
   IEmployeesStatistics,
-  IUpdateEmployeeRequest,
 } from "@/interfaces/employee/IEmployee";
-import type { IBaseResponse } from "@/interfaces/IBaseResponse";
 import type { ICurrentUser } from "@/interfaces/IAuth";
 import type { IResult } from "@/interfaces/IRequest";
 import { toFormData } from "@/utils/formData";
-import type { IPagedResult, IPagination } from "@/interfaces/IPagination";
+import type { IPagedResult } from "@/interfaces/IPagination";
 
-const getAllEmployees = async (filter: IPagination, signal?: AbortSignal) => {
+const getAllEmployees = async (
+  filter: IEmployeeFilter,
+  signal?: AbortSignal,
+) => {
   const response = await httpClient.get<IResult<IPagedResult<IEmployees>>>(
     "/employee",
     {
       params: filter,
+      paramsSerializer: { indexes: null },
       signal: signal || new AbortController().signal,
     },
   );
@@ -45,14 +47,6 @@ const postCreateEmployee = async (data: ICreateEmployee) => {
   return response.data;
 };
 
-const CreateEmployee = (data: Partial<ICreateEmployeeRequest>) => {
-  return httpClient.post<IBaseResponse>("/employee", data);
-};
-
-const UpdateEmployee = (data: Partial<IUpdateEmployeeRequest>) => {
-  return httpClient.put<IBaseResponse>(`/employee/${data.employeeId}`, data);
-};
-
 const GetEmployeeByUserId = async (userId: string) => {
   const response = await httpClient.get<IResult<ICurrentUser>>(
     `/employee/by-userId/${userId}`,
@@ -70,7 +64,5 @@ export const EmployeeService = {
   getEmployeesStatistics,
   GetEmployeeByUserId,
   postCreateEmployee,
-  CreateEmployee,
-  UpdateEmployee,
   //   GetUnassignedEmployees,
 };
