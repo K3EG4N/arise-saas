@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import { Login } from "@/pages/Login";
+import { Login } from "@/pages/login/Login";
 import { Layout } from "@/components/Layout";
 import { Main } from "@/components/Main";
 import { Employees } from "@/pages/employees/Employees";
