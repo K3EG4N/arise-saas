@@ -7,6 +7,13 @@ interface IMultiFilterDefinition {
   options: ISelect[];
 }
 
+interface ISingleFilterDefinition {
+  key: string;
+  label: string;
+  type: "single";
+  options: ISelect[];
+}
+
 interface IDateRangeFilterDefinition {
   key: string;
   label: string;
@@ -15,6 +22,7 @@ interface IDateRangeFilterDefinition {
 
 export type IFilterDefinition =
   | IMultiFilterDefinition
+  | ISingleFilterDefinition
   | IDateRangeFilterDefinition;
 
 export interface IDateRange {

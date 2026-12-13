@@ -87,7 +87,6 @@ export const Area = () => {
         dataIndex: "department",
         key: "department",
       },
-
       {
         title: "Acciones",
         key: "actions",

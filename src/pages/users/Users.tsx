@@ -1,72 +1,137 @@
-import {
-  Table,
-  useRenderIcon,
-  type IColumn,
-  type ITableButtons,
-} from "arise-ui";
-import type { IUser } from "./interfaces/IUser";
-import { useListUsers } from "./hooks/useListUsers";
-import { CreateUser } from "./components/CreateUser";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useUsers } from "../../hooks/users/useUsers";
+import { CustomTable } from "@/components/ui/CustomTable";
+import { resolveIcon } from "@/icons/resolveIcon";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { usePagination } from "@/hooks/usePagination";
+import { MenuDropdown } from "@/components/ui/MenuDropdown";
+import type { IUser } from "../../interfaces/users/IUser";
+import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
+import type {
+  FilterValue,
+  FilterValues,
+  IFilterDefinition,
+} from "@/interfaces/ui/IFilters";
 
 export const Users = () => {
-  const { getIconByName } = useRenderIcon();
-  const { loading, users, getUsers } = useListUsers();
-  const [openCreate, setOpenCreate] = useState(false);
+  const [filterValues, setFilterValues] = useState<FilterValues>({});
+  const { pagination, setPagination } = usePagination();
+  const { loading, users, getAlls } = useUsers(pagination, filterValues);
 
-  const columns: IColumn<IUser>[] = [
+  const getOptions = (user: IUser) => [
     {
-      id: 1,
-      name: "Dni",
-      field: "dni",
+      label: "Editar",
+      key: "edit",
+      icon: resolveIcon("edit")?.element,
+      onClick: () => {console.log(user)},
     },
     {
-      id: 2,
-      name: "Username",
-      field: "username",
+      label: "Eliminar",
+      key: "delete",
+      icon: resolveIcon("delete")?.element,
+      onClick: () => {},
     },
     {
-      id: 3,
-      name: "Email",
-      field: "email",
-    },
-    {
-      id: 4,
-      name: "Employee Code",
-      field: "employeeCode",
+      label: "Cambiar contraseña",
+      key: "changePassword",
+      icon: resolveIcon("changePassword")?.element,
+      onClick: () => {},
     },
   ];
 
-  const buttons: ITableButtons = {
-    left: [
+  const columns = useMemo(
+    () => [
       {
-        label: "Refresh",
-        icon: getIconByName("refresh")?.icon,
-        onClick: getUsers,
+        title: "#",
+        key: "index",
+        width: 70,
+        align: "center" as const,
+        render: (_record: unknown, index: number) => index + 1,
       },
       {
-        label: "Create",
-        icon: getIconByName("add")?.icon,
-        onClick: () => setOpenCreate(true),
+        title: "Correo",
+        dataIndex: "email",
+        key: "email",
+      },
+      {
+        title: "Nombre de usuario",
+        dataIndex: "username",
+        key: "username",
+      },
+      {
+        title: "Código de empleado",
+        dataIndex: "employeeCode",
+        key: "employeeCode",
+      },
+      {
+        title: "Acciones",
+        key: "actions",
+        align: "center" as const,
+        render: (user: IUser) => <MenuDropdown options={getOptions(user)} />,
       },
     ],
+    [],
+  );
+
+  const buttons: ITableButtons[] = [
+    // {
+    //   type: "primary",
+    //   label: "Registrar",
+    //   icon: resolveIcon("add")?.element,
+    //   onClick: () => {},
+    // },
+    {
+      label: "Refrescar",
+      icon: resolveIcon("refresh")?.element,
+      onClick: getAlls,
+    },
+  ];
+
+  const filters: IFilterDefinition[] = [
+    {
+      key: "hasEmployee",
+      label: "Empleado asignado",
+      type: "single",
+      options: [
+        { value: "true", label: "Con empleado" },
+        { value: "false", label: "Sin empleado" },
+      ],
+    },
+  ];
+
+  const handleFilterChange = (key: string, value: FilterValue | undefined) => {
+    setFilterValues((prev) => ({ ...prev, [key]: value }));
+    setPagination((prev) => ({ ...prev, page: 0 }));
   };
 
   return (
-    <section className="flex h-full flex-col">
-      <h1 className="text-2xl font-medium">Users</h1>
-      <span className="text-sm">
-        See all users of your work and make changes
-      </span>
+    <section className="flex h-full min-h-0 w-full flex-col gap-4">
+      <PageHeader
+        title="Usuarios"
+        description="Administre los usuarios de la organización"
+        breadcrumbItems={[
+          {
+            title: "Usuarios",
+          },
+        ]}
+      />
 
-      <CreateUser isOpen={openCreate} onClose={() => setOpenCreate(false)} />
-
-      <Table
-        hasSearch
-        isLoading={loading}
+      <CustomTable
+        enableSearch
+        placeholder="Buscar por correo y nombre de usuario"
+        loading={loading}
         columns={columns}
-        data={users?.data || []}
+        data={users?.items || []}
+        pagination={pagination}
         buttons={buttons}
+        meta={users}
+        rowKey={(t) => t.userId}
+        onPaginationChange={setPagination}
+        filters={{
+          definitions: filters,
+          values: filterValues,
+          onChange: handleFilterChange,
+        }}
       />
     </section>
   );
