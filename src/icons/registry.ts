@@ -34,6 +34,9 @@ import {
   CloudUploadOutline,
   MaleOutline,
   FemaleOutline,
+  GoogleColor,
+  MicrosoftColor,
+  LockOutline,
 } from "./CustomIcons";
 
 export type IconAlias =
@@ -58,7 +61,10 @@ export type IconAlias =
   | "male"
   | "female"
   | "audit"
-  | "user";
+  | "user"
+  | "google"
+  | "microsoft"
+  | "lock";
 export type IconVariant = "solid" | "outline";
 
 interface IconEntry {
@@ -172,6 +178,21 @@ export const ICON_REGISTRY: Record<IconAlias, IconEntry> = {
   user: {
     outline: UserOutlined,
     solid: UserOutlined,
+    defaultVariant: "outline",
+  },
+  google: {
+    outline: GoogleColor,
+    solid: GoogleColor,
+    defaultVariant: "outline",
+  },
+  microsoft: {
+    outline: MicrosoftColor,
+    solid: MicrosoftColor,
+    defaultVariant: "outline",
+  },
+  lock: {
+    outline: LockOutline,
+    solid: LockOutline,
     defaultVariant: "outline",
   },
 };

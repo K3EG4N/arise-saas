@@ -354,3 +354,53 @@ export const FemaleOutline = ({ className }: SVGProps<SVGSVGElement>) => {
     </svg>
   );
 };
+
+export const GoogleColor = ({ className }: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg viewBox="0 0 24 24" className={`size-4 ${className ?? ""}`}>
+      <path
+        fill="#4285F4"
+        d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.6z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 6c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.8 9.3 6 12 6z"
+      />
+    </svg>
+  );
+};
+
+export const MicrosoftColor = ({ className }: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg viewBox="0 0 24 24" className={`size-3.75 ${className ?? ""}`}>
+      <path fill="#F25022" d="M2 2h9.5v9.5H2z" />
+      <path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
+      <path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
+      <path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z" />
+    </svg>
+  );
+};
+
+export const LockOutline = ({ className }: SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      stroke="currentColor"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`size-3.25 stroke-2 text-inherit ${className ?? ""}`}
+    >
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+};
