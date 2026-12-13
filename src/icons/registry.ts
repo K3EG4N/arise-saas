@@ -37,6 +37,7 @@ import {
   GoogleColor,
   MicrosoftColor,
   LockOutline,
+  ChangePasswordOutline,
 } from "./CustomIcons";
 
 export type IconAlias =
@@ -64,7 +65,8 @@ export type IconAlias =
   | "user"
   | "google"
   | "microsoft"
-  | "lock";
+  | "lock"
+  | "changePassword";
 export type IconVariant = "solid" | "outline";
 
 interface IconEntry {
@@ -193,6 +195,11 @@ export const ICON_REGISTRY: Record<IconAlias, IconEntry> = {
   lock: {
     outline: LockOutline,
     solid: LockOutline,
+    defaultVariant: "outline",
+  },
+  changePassword: {
+    outline: ChangePasswordOutline,
+    solid: ChangePasswordOutline,
     defaultVariant: "outline",
   },
 };

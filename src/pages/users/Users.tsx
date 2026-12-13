@@ -1,12 +1,43 @@
-import { useMemo } from "react";
-import { useListUsers } from "./hooks/useListUsers";
+import { useMemo, useState } from "react";
+import { useUsers } from "../../hooks/users/useUsers";
 import { CustomTable } from "@/components/ui/CustomTable";
 import { resolveIcon } from "@/icons/resolveIcon";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { usePagination } from "@/hooks/usePagination";
+import { MenuDropdown } from "@/components/ui/MenuDropdown";
+import type { IUser } from "../../interfaces/users/IUser";
 import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
+import type {
+  FilterValue,
+  FilterValues,
+  IFilterDefinition,
+} from "@/interfaces/ui/IFilters";
 
 export const Users = () => {
-  const { loading, users, getUsers } = useListUsers();
+  const [filterValues, setFilterValues] = useState<FilterValues>({});
+  const { pagination, setPagination } = usePagination();
+  const { loading, users, getAlls } = useUsers(pagination, filterValues);
+
+  const getOptions = (user: IUser) => [
+    {
+      label: "Editar",
+      key: "edit",
+      icon: resolveIcon("edit")?.element,
+      onClick: () => {console.log(user)},
+    },
+    {
+      label: "Eliminar",
+      key: "delete",
+      icon: resolveIcon("delete")?.element,
+      onClick: () => {},
+    },
+    {
+      label: "Cambiar contraseña",
+      key: "changePassword",
+      icon: resolveIcon("changePassword")?.element,
+      onClick: () => {},
+    },
+  ];
 
   const columns = useMemo(
     () => [
@@ -18,12 +49,12 @@ export const Users = () => {
         render: (_record: unknown, index: number) => index + 1,
       },
       {
-        title: "Email",
+        title: "Correo",
         dataIndex: "email",
         key: "email",
       },
       {
-        title: "Username",
+        title: "Nombre de usuario",
         dataIndex: "username",
         key: "username",
       },
@@ -32,23 +63,46 @@ export const Users = () => {
         dataIndex: "employeeCode",
         key: "employeeCode",
       },
+      {
+        title: "Acciones",
+        key: "actions",
+        align: "center" as const,
+        render: (user: IUser) => <MenuDropdown options={getOptions(user)} />,
+      },
     ],
     [],
   );
 
   const buttons: ITableButtons[] = [
-    {
-      type: "primary",
-      label: "Registrar",
-      icon: resolveIcon("add")?.element,
-      onClick: () => {},
-    },
+    // {
+    //   type: "primary",
+    //   label: "Registrar",
+    //   icon: resolveIcon("add")?.element,
+    //   onClick: () => {},
+    // },
     {
       label: "Refrescar",
       icon: resolveIcon("refresh")?.element,
-      onClick: getUsers,
+      onClick: getAlls,
     },
   ];
+
+  const filters: IFilterDefinition[] = [
+    {
+      key: "hasEmployee",
+      label: "Empleado asignado",
+      type: "single",
+      options: [
+        { value: "true", label: "Con empleado" },
+        { value: "false", label: "Sin empleado" },
+      ],
+    },
+  ];
+
+  const handleFilterChange = (key: string, value: FilterValue | undefined) => {
+    setFilterValues((prev) => ({ ...prev, [key]: value }));
+    setPagination((prev) => ({ ...prev, page: 0 }));
+  };
 
   return (
     <section className="flex h-full min-h-0 w-full flex-col gap-4">
@@ -64,11 +118,20 @@ export const Users = () => {
 
       <CustomTable
         enableSearch
-        loading={false}
+        placeholder="Buscar por correo y nombre de usuario"
+        loading={loading}
         columns={columns}
-        data={users?.data || []}
+        data={users?.items || []}
+        pagination={pagination}
         buttons={buttons}
+        meta={users}
         rowKey={(t) => t.userId}
+        onPaginationChange={setPagination}
+        filters={{
+          definitions: filters,
+          values: filterValues,
+          onChange: handleFilterChange,
+        }}
       />
     </section>
   );

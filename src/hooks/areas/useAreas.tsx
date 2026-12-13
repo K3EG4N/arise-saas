@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useApiRequest } from "../useApiRequest";
 import { AreaService } from "@/services/AreaService";
+import { useAbortController } from "../useAbortControler";
 import type { IArea } from "@/interfaces/areas/IArea";
 import type { IPagedResult, IPagination } from "@/interfaces/IPagination";
-import { useAbortController } from "../useAbortControler";
 
 export const useAreas = (pagination: IPagination) => {
   const { getSignal } = useAbortController();
