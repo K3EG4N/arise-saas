@@ -27,7 +27,11 @@ export const PageHeader = ({
             },
           },
           ...breadcrumbItems.map((item) => ({
-            title: item.title,
+            title: item.onClick ? (
+              <span className="cursor-pointer">{item.title}</span>
+            ) : (
+              item.title
+            ),
             onClick: item.onClick,
           })),
         ]}
