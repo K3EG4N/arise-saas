@@ -7,12 +7,15 @@ export interface IPosition {
   description?: string;
   areaId: string;
   area: string;
+  isLeadership: boolean;
+  activeLeadersCount: number;
 }
 
 export interface ICreatePosition {
   name: string;
   description?: string;
   areaId: string;
+  isLeadership: boolean;
 }
 
 export interface IUpdatePosition {
@@ -20,6 +23,7 @@ export interface IUpdatePosition {
   name: string;
   description?: string;
   areaId: string;
+  isLeadership: boolean;
 }
 
 export interface IUpdatePositionModal extends IDisclosure {

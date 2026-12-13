@@ -89,6 +89,15 @@ export const Position = () => {
         key: "area",
       },
       {
+        title: "Puede liderar",
+        dataIndex: "isLeadership",
+        key: "isLeadership",
+        width: 120,
+        align: "center" as const,
+        render: (position: IPosition) =>
+          <span>{position.isLeadership ? "Sí" : "No"}</span>
+      },
+      {
         title: "Acciones",
         key: "actions",
         align: "center" as const,

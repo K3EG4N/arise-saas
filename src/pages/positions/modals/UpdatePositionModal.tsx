@@ -3,12 +3,13 @@ import {
   type PositionFormValues,
 } from "@/schemas/position.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Flex, Form, Modal, Typography } from "antd";
-import { FormProvider, useForm } from "react-hook-form";
+import { Alert, Flex, Form, Modal, Typography } from "antd";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { FormInput } from "@/components/ui/form/FormInput";
 import { FormSelect } from "@/components/ui/form/FormSelect";
 import { FormTextarea } from "@/components/ui/form/FormTextarea";
 import { useAreaOptions } from "@/hooks/areas/useAreaOptions";
+import { YES_NO_OPTIONS } from "@/enums/YesNo";
 import { useUpdatePosition } from "@/hooks/position/useUpdatePosition";
 import type { IUpdatePositionModal } from "@/interfaces/positions/IPosition";
 
@@ -28,9 +29,20 @@ export const UpdatePositionModal = ({
           name: position.name,
           description: position.description,
           area: position.areaId,
+          isLeadership: position.isLeadership ? "true" : "false",
         }
       : undefined,
   });
+
+  const isLeadership = useWatch({
+    control: methods.control,
+    name: "isLeadership",
+  });
+  const showLeadersWarning =
+    !!position &&
+    position.isLeadership &&
+    position.activeLeadersCount > 0 &&
+    isLeadership === "false";
 
   const onSubmit = methods.handleSubmit(async (values) => {
     await updatePosition(
@@ -39,6 +51,7 @@ export const UpdatePositionModal = ({
         areaId: values.area,
         name: values.name,
         description: values.description,
+        isLeadership: values.isLeadership === "true",
       },
       () => {
         reload?.();
@@ -73,12 +86,36 @@ export const UpdatePositionModal = ({
               required
             />
             <FormSelect<PositionFormValues>
-              options={areaOptions}
-              label="Área"
-              name="area"
+              options={YES_NO_OPTIONS}
+              label="¿Puede liderar equipos?"
+              name="isLeadership"
+              tooltip="Indica si los empleados con este puesto pueden ser asignados como líderes titulares o interinos de un equipo."
               required
             />
           </Flex>
+          {showLeadersWarning && (
+            <Alert
+              type="warning"
+              showIcon
+              style={{
+                marginTop: -8,
+                marginBottom: 16,
+                padding: "6px 12px",
+                fontSize: 12,
+              }}
+              title={`${position.activeLeadersCount} ${
+                position.activeLeadersCount === 1
+                  ? "empleado con este puesto lidera un equipo. Seguirá como líder"
+                  : "empleados con este puesto lideran equipos. Seguirán como líderes"
+              }, pero no aparecerán como candidatos.`}
+            />
+          )}
+          <FormSelect<PositionFormValues>
+            options={areaOptions}
+            label="Área"
+            name="area"
+            required
+          />
           <FormTextarea<PositionFormValues>
             label="Descripción"
             name="description"

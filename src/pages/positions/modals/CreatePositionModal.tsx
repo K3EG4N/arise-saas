@@ -9,6 +9,7 @@ import { FormInput } from "@/components/ui/form/FormInput";
 import { FormSelect } from "@/components/ui/form/FormSelect";
 import { FormTextarea } from "@/components/ui/form/FormTextarea";
 import { useAreaOptions } from "@/hooks/areas/useAreaOptions";
+import { YES_NO_OPTIONS } from "@/enums/YesNo";
 import { useCreatePosition } from "@/hooks/position/useCreatePosition";
 import type { IDisclosure } from "@/interfaces/IDisclosure";
 
@@ -22,6 +23,7 @@ export const CreatePositionModal = ({ onClose, open, reload }: IDisclosure) => {
       name: "",
       description: "",
       area: "",
+      isLeadership: "false",
     },
   });
 
@@ -31,6 +33,7 @@ export const CreatePositionModal = ({ onClose, open, reload }: IDisclosure) => {
         areaId: values.area,
         name: values.name,
         description: values.description,
+        isLeadership: values.isLeadership === "true",
       },
       () => {
         reload?.();
@@ -65,12 +68,19 @@ export const CreatePositionModal = ({ onClose, open, reload }: IDisclosure) => {
               required
             />
             <FormSelect<PositionFormValues>
-              options={areaOptions}
-              label="Área"
-              name="area"
+              options={YES_NO_OPTIONS}
+              label="¿Puede liderar equipos?"
+              name="isLeadership"
+              tooltip="Indica si los empleados con este puesto pueden ser asignados como líderes titulares o interinos de un equipo."
               required
             />
           </Flex>
+          <FormSelect<PositionFormValues>
+            options={areaOptions}
+            label="Área"
+            name="area"
+            required
+          />
           <FormTextarea<PositionFormValues>
             label="Descripción"
             name="description"
