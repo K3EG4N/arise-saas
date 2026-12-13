@@ -8,6 +8,7 @@ import { Organigram } from "@/pages/organigram/Organigram";
 import { Team } from "@/pages/teams/Team";
 import { Position } from "@/pages/positions/Position";
 import { Department } from "@/pages/departments/Department";
+import { TeamMember } from "@/pages/team-members/TeamMember";
 
 export const Approuter = createBrowserRouter([
   {
@@ -52,7 +53,10 @@ export const Approuter = createBrowserRouter([
           },
           {
             path: "teams",
-            element: <Team />,
+            children: [
+              { index: true, element: <Team /> },
+              { path: ":teamId/members", element: <TeamMember /> },
+            ],
           },
           //   {
           //     path: "/employees/users",
