@@ -1,4 +1,5 @@
-import { Typography } from "antd";
+import { Tooltip, Typography } from "antd";
+import { resolveIcon } from "@/icons/resolveIcon";
 import type { ReactNode } from "react";
 
 const labelStyle: React.CSSProperties = {
@@ -19,6 +20,7 @@ interface FieldProps {
   className?: string;
   rightLabel?: string;
   required?: boolean;
+  tooltip?: string;
 }
 
 export const Field = ({
@@ -27,6 +29,7 @@ export const Field = ({
   className = "w-full",
   rightLabel,
   required,
+  tooltip,
 }: FieldProps) => (
   <div className={className}>
     <div className="flex items-center justify-between">
@@ -37,6 +40,16 @@ export const Field = ({
             *
           </Typography.Text>
         ) : null}
+        {tooltip && (
+          <Tooltip title={tooltip}>
+            <span
+              className="ml-1 cursor-help text-stone-400"
+              style={{ fontSize: 12 }}
+            >
+              {resolveIcon("info")?.element}
+            </span>
+          </Tooltip>
+        )}
       </div>
       {rightLabel && (
         <Typography.Text style={rightLabelStyle}>{rightLabel}</Typography.Text>

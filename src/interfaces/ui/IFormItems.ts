@@ -16,10 +16,17 @@ export interface IFormInput<T extends FieldValues> extends IFormFieldBase<T> {
 }
 
 export interface IFormSelect<T extends FieldValues> extends IFormFieldBase<T> {
-  options: { value: string; label: string }[];
+  options:
+    | { value: string; label: string }[]
+    | {
+        label: string | React.ReactNode;
+        title: string;
+        options: { value: string; label: string }[];
+      }[];
   mode?: "multiple";
   disabled?: boolean;
   onChange?: (value: string | string[]) => void;
+  tooltip?: string;
 }
 
 export interface IFormDate<T extends FieldValues> extends IFormFieldBase<T> {
