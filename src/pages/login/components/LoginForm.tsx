@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormInput } from "@/components/ui/form/FormInput";
 import { useAuthManagement } from "@/hooks/auth/useAuthManagement";
 import { resolveIcon } from "@/icons/resolveIcon";
-import { loginSchema, type LoginFormValues } from "@/schemas/auth.schema";
+import { loginSchema, type LoginFormValues } from "@/schemas/login.schema";
 
 export const LoginForm = () => {
   const { loading, handleLogin } = useAuthManagement();
