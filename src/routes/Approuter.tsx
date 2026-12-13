@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import { Login } from "@/pages/Login";
+import { Login } from "@/pages/login/Login";
 import { Layout } from "@/components/Layout";
 import { Main } from "@/components/Main";
 import { Employees } from "@/pages/employees/Employees";
@@ -8,6 +8,7 @@ import { Organigram } from "@/pages/organigram/Organigram";
 import { Team } from "@/pages/teams/Team";
 import { Position } from "@/pages/positions/Position";
 import { Department } from "@/pages/departments/Department";
+import { NotFound } from "@/pages/NotFound";
 import { Users } from "@/pages/users/Users";
 
 export const Approuter = createBrowserRouter([
@@ -24,7 +25,7 @@ export const Approuter = createBrowserRouter([
           {
             index: true,
             path: "/dashboard",
-            element: <h1>owo</h1>,
+            element: <NotFound />,
           },
           {
             path: "/employees",
@@ -54,6 +55,18 @@ export const Approuter = createBrowserRouter([
           {
             path: "teams",
             element: <Team />,
+          },
+          {
+            path: "roles",
+            element: <NotFound />,
+          },
+          {
+            path: "permissions",
+            element: <NotFound />,
+          },
+          {
+            path: "*",
+            element: <NotFound />,
           },
           {
             path: "/users",

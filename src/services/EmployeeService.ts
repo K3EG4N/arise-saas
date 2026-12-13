@@ -1,19 +1,24 @@
 import { httpClient } from "./api/axiosInstance";
 import type {
   ICreateEmployee,
+  IEmployeeFilter,
   IEmployees,
   IEmployeesStatistics,
 } from "@/interfaces/employee/IEmployee";
 import type { ICurrentUser } from "@/interfaces/IAuth";
 import type { IResult } from "@/interfaces/IRequest";
 import { toFormData } from "@/utils/formData";
-import type { IPagedResult, IPagination } from "@/interfaces/IPagination";
+import type { IPagedResult } from "@/interfaces/IPagination";
 
-const getAllEmployees = async (filter: IPagination, signal?: AbortSignal) => {
+const getAllEmployees = async (
+  filter: IEmployeeFilter,
+  signal?: AbortSignal,
+) => {
   const response = await httpClient.get<IResult<IPagedResult<IEmployees>>>(
     "/employee",
     {
       params: filter,
+      paramsSerializer: { indexes: null },
       signal: signal || new AbortController().signal,
     },
   );

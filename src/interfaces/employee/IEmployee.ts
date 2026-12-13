@@ -1,4 +1,5 @@
 import type { IDisclosure } from "../IDisclosure";
+import type { IPagination } from "../IPagination";
 
 export interface IEmployees {
   employeeId: string;
@@ -23,6 +24,13 @@ export interface IEmployees {
   birthDate: string;
   status: string;
   statusCode: string;
+}
+
+export interface IEmployeeFilter extends IPagination {
+  genders?: string[];
+  birthDateFrom?: string;
+  birthDateTo?: string;
+  status?: string[];
 }
 
 export interface IEmployeesStatistics {
