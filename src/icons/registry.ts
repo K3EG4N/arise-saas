@@ -9,6 +9,10 @@ import {
   DeleteOutlined,
   UserOutlined,
   ZoomInOutlined,
+  TeamOutlined,
+  HistoryOutlined,
+  InfoCircleOutlined,
+  InfoCircleFilled,
 } from "@ant-design/icons";
 import type { ComponentType } from "react";
 import {
@@ -58,6 +62,9 @@ export type IconAlias =
   | "male"
   | "female"
   | "audit"
+  | "members"
+  | "history"
+  | "info"
   | "user";
 export type IconVariant = "solid" | "outline";
 
@@ -172,6 +179,21 @@ export const ICON_REGISTRY: Record<IconAlias, IconEntry> = {
   user: {
     outline: UserOutlined,
     solid: UserOutlined,
+    defaultVariant: "outline",
+  },
+  members: {
+    outline: TeamOutlined,
+    solid: TeamOutlined,
+    defaultVariant: "outline",
+  },
+  history: {
+    outline: HistoryOutlined,
+    solid: HistoryOutlined,
+    defaultVariant: "outline",
+  },
+  info: {
+    outline: InfoCircleOutlined,
+    solid: InfoCircleFilled,
     defaultVariant: "outline",
   },
 };
