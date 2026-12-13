@@ -17,7 +17,7 @@ interface FieldProps {
   label: string;
   children: ReactNode;
   className?: string;
-  rightLabel?: string;
+  rightLabel?: ReactNode;
   required?: boolean;
 }
 
@@ -38,8 +38,10 @@ export const Field = ({
           </Typography.Text>
         ) : null}
       </div>
-      {rightLabel && (
+      {typeof rightLabel === "string" ? (
         <Typography.Text style={rightLabelStyle}>{rightLabel}</Typography.Text>
+      ) : (
+        rightLabel
       )}
     </div>
     {children}
