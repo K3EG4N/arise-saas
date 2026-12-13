@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import "../../styles/Loader.css";
 
 const LOGO_PATHS = [
@@ -10,216 +8,112 @@ const LOGO_PATHS = [
   "M2360 10313 c-184 -28 -237 -39 -305 -60 -192 -60 -321 -154 -408 -295 -27 -44 -50 -71 -66 -75 -13 -3 -51 3 -85 13 -88 26 -412 32 -508 10 -374 -87 -615 -357 -675 -754 -16 -106 -14 -142 6 -142 6 0 42 29 81 64 92 82 164 120 270 142 228 46 567 -31 878 -198 170 -91 614 -340 1107 -620 617 -350 776 -438 797 -438 26 0 70 70 388 625 92 160 281 490 422 735 374 652 381 666 369 688 -14 27 -77 44 -415 117 -456 97 -901 166 -1203 185 -149 9 -599 12 -653 3z",
 ];
 
-const EXIT_DURATION_MS = 850;
+const PHRASES = [
+  "Preparando tu espacio…",
+  "Ajustando equipos…",
+  "Acomodando áreas y puestos…",
+  "Poniendo a cada persona en su lugar…",
+  "Revisando los cumpleaños del mes…",
+  "Casi listo…",
+];
 
-type Phase = "entering" | "visible" | "exiting";
+const PHRASE_INTERVAL_MS = 1800;
+const EXIT_DURATION_MS = 450;
 
-export function LoaderScreen({ loading }: { loading: boolean }) {
-  const [mounted, setMounted] = useState(loading);
-  const [phase, setPhase] = useState<Phase>(loading ? "visible" : "entering");
-  const [status, setStatus] = useState("Preparando tu espacio");
-  const [statusSwap, setStatusSwap] = useState(false);
-  const [popping, setPopping] = useState(false);
-
-  const pathRefs = useRef<(SVGPathElement | null)[]>([]);
-  const loadingRef = useRef(loading);
-  const skipHoldRef = useRef<(() => void) | null>(null);
-  const runningRef = useRef(false);
-
-  useEffect(() => {
-    loadingRef.current = loading;
-  }, [loading]);
+const LoaderContent = ({ exiting }: { exiting: boolean }) => {
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (loading && !mounted) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setMounted(true);
-      setPhase("entering");
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => setPhase("visible")),
-      );
-    }
-    if (loading && phase === "exiting") {
-      setPopping(false);
-      setPhase("visible");
-    }
-  }, [loading, mounted, phase]);
+    const id = setInterval(
+      () => setIndex((current) => (current + 1) % PHRASES.length),
+      PHRASE_INTERVAL_MS,
+    );
+    return () => clearInterval(id);
+  }, []);
 
-  useEffect(() => {
-    if (!mounted || runningRef.current) return;
-    runningRef.current = true;
-    let cancelled = false;
-
-    const paths = pathRefs.current.filter(Boolean) as SVGPathElement[];
-    const lens = paths.map((p) => {
-      const len = p.getTotalLength();
-      p.style.strokeDasharray = String(len);
-      p.style.strokeDashoffset = String(len);
-      return len;
-    });
-
-    const setStatusText = (text: string) => {
-      setStatusSwap(true);
-      setTimeout(() => {
-        if (!cancelled) {
-          setStatus(text);
-          setStatusSwap(false);
-        }
-      }, 160);
-    };
-
-    const delay = (ms: number) =>
-      new Promise<void>((resolve) => {
-        const t = setTimeout(resolve, ms);
-        skipHoldRef.current = () => {
-          clearTimeout(t);
-          resolve();
-        };
-      });
-
-    const drawIn = () => {
-      setStatusText("Preparando tu espacio");
-      const anims = paths.map((p, i) =>
-        p.animate([{ strokeDashoffset: lens[i] }, { strokeDashoffset: 0 }], {
-          duration: 1000,
-          delay: i * 100,
-          easing: "cubic-bezier(.65,0,.35,1)",
-          fill: "forwards",
-        }),
-      );
-      return Promise.all(anims.map((a) => a.finished));
-    };
-
-    const fillIn = () => {
-      const anims = paths.map((p) =>
-        p.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }], {
-          duration: 500,
-          easing: "ease",
-          fill: "forwards",
-        }),
-      );
-      return Promise.all(anims.map((a) => a.finished));
-    };
-
-    const fillOut = () => {
-      setStatusText("Un momento más");
-      const anims = paths.map((p) =>
-        p.animate([{ fillOpacity: 1 }, { fillOpacity: 0 }], {
-          duration: 350,
-          easing: "ease",
-          fill: "forwards",
-        }),
-      );
-      return Promise.all(anims.map((a) => a.finished));
-    };
-
-    const drawOut = () => {
-      const anims = paths.map((p, i) =>
-        p.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: lens[i] }], {
-          duration: 700,
-          delay: i * 60,
-          easing: "cubic-bezier(.65,0,.35,1)",
-          fill: "forwards",
-        }),
-      );
-      return Promise.all(anims.map((a) => a.finished));
-    };
-
-    (async () => {
-      while (!cancelled) {
-        await drawIn();
-        await fillIn();
-        setStatusText("Listo");
-        await delay(1100);
-
-        if (!loadingRef.current) {
-          setPopping(true);
-          await delay(500);
-          setPopping(false);
-          setPhase("exiting");
-          break;
-        } else {
-          await fillOut();
-          await drawOut();
-        }
-      }
-      runningRef.current = false;
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [mounted]);
-
-  useEffect(() => {
-    if (phase !== "exiting") return;
-    const t = setTimeout(() => {
-      setMounted(false);
-      setPhase("entering");
-      setStatus("Preparando tu espacio");
-    }, EXIT_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [phase]);
-
-  if (!mounted) return null;
+  const previous = (index - 1 + PHRASES.length) % PHRASES.length;
+  const progress = ((index + 1) / PHRASES.length) * 100;
 
   return (
-    <div className={`loader-screen loader-screen--${phase}`}>
-      <div className="loader-glow" aria-hidden="true" />
-
+    <div
+      className={
+        exiting ? "loader-screen loader-screen--exiting" : "loader-screen"
+      }
+    >
       <div className="loader-center">
-        <div
-          className={
-            popping ? "loader-lockup loader-lockup--pop" : "loader-lockup"
-          }
+        <svg
+          className="loader-mark"
+          viewBox="10 615 1060 670"
+          role="img"
+          aria-label="Cargando Arise"
         >
-          <div className="loader-mark-wrap">
-            <svg className="loader-mark-ghost" viewBox="10 615 1060 670">
-              <g transform="translate(0,1920) scale(0.1,-0.1)">
-                {LOGO_PATHS.map((d, i) => (
-                  <path key={i} d={d} />
-                ))}
-              </g>
-            </svg>
+          <defs>
+            <linearGradient
+              id="loaderBrandGrad"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#6ae7ac" />
+              <stop offset="50%" stopColor="#1db578" />
+              <stop offset="100%" stopColor="#11694c" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(0,1920) scale(0.1,-0.1)">
+            {LOGO_PATHS.map((d, i) => (
+              <path
+                key={i}
+                d={d}
+                className="loader-mark-path"
+                style={{
+                  animationDelay: `${(LOGO_PATHS.length - 1 - i) * 0.16}s`,
+                }}
+              />
+            ))}
+          </g>
+        </svg>
 
-            <svg className="loader-mark-active" viewBox="10 615 1060 670">
-              <defs>
-                <linearGradient
-                  id="loaderBrandGrad"
-                  x1="0%"
-                  y1="0%"
-                  x2="100%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stopColor="var(--loader-logo-light)" />
-                  <stop offset="55%" stopColor="var(--loader-logo-mid)" />
-                  <stop offset="100%" stopColor="var(--loader-logo-deep)" />
-                </linearGradient>
-              </defs>
-              <g transform="translate(0,1920) scale(0.1,-0.1)">
-                {LOGO_PATHS.map((d, i) => (
-                  <path
-                    key={i}
-                    ref={(el) => {
-                      pathRefs.current[i] = el;
-                    }}
-                    className="loader-mark-path"
-                    d={d}
-                  />
-                ))}
-              </g>
-            </svg>
-          </div>
+        <div className="loader-phrases" aria-live="polite">
+          {PHRASES.map((phrase, i) => (
+            <span
+              key={phrase}
+              className={[
+                "loader-phrase",
+                i === index && "loader-phrase--current",
+                i === previous && "loader-phrase--previous",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              {phrase}
+            </span>
+          ))}
         </div>
 
-        <div
-          className={
-            statusSwap ? "loader-status loader-status--swap" : "loader-status"
-          }
-        >
-          {status}
+        <div className="loader-progress" aria-hidden="true">
+          <div
+            className="loader-progress-fill"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </div>
     </div>
   );
+};
+
+export function LoaderScreen({ loading }: { loading: boolean }) {
+  const [mounted, setMounted] = useState(loading);
+
+  if (loading && !mounted) setMounted(true);
+
+  useEffect(() => {
+    if (loading || !mounted) return;
+    const timeout = setTimeout(() => setMounted(false), EXIT_DURATION_MS);
+    return () => clearTimeout(timeout);
+  }, [loading, mounted]);
+
+  if (!mounted) return null;
+
+  return <LoaderContent exiting={!loading} />;
 }
