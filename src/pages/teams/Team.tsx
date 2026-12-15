@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Avatar, Tooltip } from "antd";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import { CustomTable } from "@/components/ui/CustomTable";
 import { useTeams } from "@/hooks/team/useTeams";
 import { usePagination } from "@/hooks/usePagination";

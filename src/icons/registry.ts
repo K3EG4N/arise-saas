@@ -170,7 +170,6 @@ export const ICON_REGISTRY = {
     solid: InfoCircleFilled,
     defaultVariant: "outline",
   },
-};
   google: {
     outline: GoogleColor,
     solid: GoogleColor,

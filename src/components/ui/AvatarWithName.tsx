@@ -1,5 +1,5 @@
+import { resolveIcon } from "@/utils/resolveIcon";
 import { Avatar } from "antd";
-import { resolveIcon } from "@/icons/resolveIcon";
 
 interface AvatarWithNameProps {
   name: string;

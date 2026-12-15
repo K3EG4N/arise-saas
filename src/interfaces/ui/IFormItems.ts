@@ -20,14 +20,19 @@ export interface IFormInput<T extends FieldValues> extends IFormFieldBase<T> {
   size?: "default" | "large";
 }
 
+export interface ISelectOption {
+  value: string;
+  label: string;
+}
+
+export interface ISelectOptionGroup {
+  label: ReactNode;
+  title: string;
+  options: ISelectOption[];
+}
+
 export interface IFormSelect<T extends FieldValues> extends IFormFieldBase<T> {
-  options:
-    | { value: string; label: string }[]
-    | {
-        label: string | React.ReactNode;
-        title: string;
-        options: { value: string; label: string }[];
-      }[];
+  options: (ISelectOption | ISelectOptionGroup)[];
   mode?: "multiple";
   disabled?: boolean;
   onChange?: (value: string | string[]) => void;

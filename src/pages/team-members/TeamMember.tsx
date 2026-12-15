@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CustomTable } from "@/components/ui/CustomTable";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import { usePagination } from "@/hooks/usePagination";
 import { useTeamMembers } from "@/hooks/team/useTeamMembers";
 import { formatDate } from "@/utils/date";

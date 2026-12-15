@@ -23,6 +23,10 @@ export const FormSelect = <T extends FieldValues>({
 
   const error = errors[name]?.message as string | undefined;
 
+  const flatOptions = options.flatMap((option) =>
+    "options" in option ? option.options : [option],
+  );
+
   return (
     <FormItem
       style={{ flex: 1, minWidth: 0 }}
@@ -47,7 +51,9 @@ export const FormSelect = <T extends FieldValues>({
               showSearch={{ optionFilterProp: "label" }}
               options={options}
               labelRender={({ value, label }) =>
-                options.some((option) => option.value === value) ? label : null
+                flatOptions.some((option) => option.value === value)
+                  ? label
+                  : null
               }
               placeholder=""
               style={{ minHeight: 34, width: "100%" }}

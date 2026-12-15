@@ -1,5 +1,5 @@
 import { Tooltip, Typography } from "antd";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import type { ReactNode } from "react";
 
 const labelStyle: React.CSSProperties = {
