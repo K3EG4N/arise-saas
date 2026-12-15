@@ -1,14 +1,13 @@
 import { Divider } from "antd";
 import { SidebarItem } from "./SiderbarItem";
-import { useMenuManagement } from "@/hooks/menu/useMenuManagment";
+import type { IMenu } from "@/interfaces/IMenu";
 
 interface SiderbarOptionsProps {
   collapsed: boolean;
+  menu: IMenu[];
 }
 
-export const SiderbarOptions = ({ collapsed }: SiderbarOptionsProps) => {
-  const { menu } = useMenuManagement();
-
+export const SiderbarOptions = ({ collapsed, menu }: SiderbarOptionsProps) => {
   return (
     <section className="flex flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto">
       {menu?.map((element) => (

@@ -5,8 +5,13 @@ import { Divider } from "antd";
 import { SiderbarHeader } from "./SiderbarHeader";
 import { CustomSearch } from "../ui/CustomSearch";
 import { Kbd } from "../ui/Kbd";
+import type { IMenu } from "@/interfaces/IMenu";
 
-export const Sidebar = () => {
+interface SidebarProps {
+  menu: IMenu[];
+}
+
+export const Sidebar = ({ menu }: SidebarProps) => {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
@@ -23,11 +28,11 @@ export const Sidebar = () => {
           hotkey="k"
           size="large"
           collapsed={collapsed}
-          onExpandRequest={() => setCollapsed(false)} // tu setter del sidebar
+          onExpandRequest={() => setCollapsed(false)}
         />
       </div>
 
-      <SiderbarOptions collapsed={collapsed} />
+      <SiderbarOptions collapsed={collapsed} menu={menu} />
 
       <Divider size="small" />
 
