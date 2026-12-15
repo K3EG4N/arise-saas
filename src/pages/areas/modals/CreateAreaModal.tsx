@@ -6,8 +6,8 @@ import { FormInput } from "@/components/ui/form/FormInput";
 import { FormSelect } from "@/components/ui/form/FormSelect";
 import { FormTextarea } from "@/components/ui/form/FormTextarea";
 import { useDepartmentOptions } from "@/hooks/department/useDepartmentOptions";
-import type { IDisclosure } from "@/interfaces/IDisclosure";
 import { useCreateArea } from "@/hooks/areas/useCreateArea";
+import type { IDisclosure } from "@/interfaces/IDisclosure";
 
 export const CreateAreaModal = ({ onClose, open }: IDisclosure) => {
   const { createArea, loading } = useCreateArea();

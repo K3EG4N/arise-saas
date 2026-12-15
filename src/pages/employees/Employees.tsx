@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Avatar } from "antd";
 import { CustomTable } from "@/components/ui/CustomTable";
+import { AvatarWithName } from "@/components/ui/AvatarWithName";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useEmployees } from "@/hooks/employee/useEmployees";
 import { usePagination } from "@/hooks/usePagination";
@@ -109,19 +109,7 @@ export const Employees = () => {
         key: "name",
         width: 280,
         render: (employee: IEmployees) => (
-          <div className="flex items-center gap-3">
-            <Avatar
-              size={36}
-              shape="square"
-              draggable={false}
-              src={employee.photo || undefined}
-              icon={resolveIcon("user")?.element}
-              className="border-jade-100! bg-jade-50! text-jade-600! shrink-0 rounded border text-lg"
-            />
-            <div className="flex flex-col gap-0.5">
-              <span className="truncate">{employee.name}</span>
-            </div>
-          </div>
+          <AvatarWithName name={employee.name} photo={employee.photo} />
         ),
       },
       {
@@ -255,10 +243,6 @@ export const Employees = () => {
     },
   ];
 
-  //   const isFiltering =
-  //     !!pagination.search ||
-  //     Object.values(filterValues).some((v) => v && v.length > 0);
-
   const handleFilterChange = (key: string, value: FilterValue | undefined) => {
     setFilterValues((prev) => ({ ...prev, [key]: value }));
     setPagination((prev) => ({ ...prev, page: 0 }));
@@ -276,8 +260,6 @@ export const Employees = () => {
         ]}
       />
 
-      {/* <EmployeeStatisticsCard /> */}
-
       <CustomTable
         enableSearch
         placeholder="Buscar por nombre o dni"
@@ -287,9 +269,6 @@ export const Employees = () => {
           values: filterValues,
           onChange: handleFilterChange,
         }}
-        // emptyText={
-        //   isFiltering ? "Ningún empleado coincide con los filtros." : undefined
-        // }
         data={employees?.items ?? []}
         columns={columns}
         pagination={pagination}
@@ -301,7 +280,7 @@ export const Employees = () => {
 
       <CreateEmployeeModal
         open={openCreate}
-        onCancel={() => setOpenCreate(false)}
+        onClose={() => setOpenCreate(false)}
         reload={getEmployees}
       />
 

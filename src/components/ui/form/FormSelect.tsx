@@ -14,6 +14,7 @@ export const FormSelect = <T extends FieldValues>({
   mode,
   disabled,
   onChange,
+  tooltip,
 }: IFormSelect<T>) => {
   const {
     control,
@@ -28,7 +29,7 @@ export const FormSelect = <T extends FieldValues>({
       help={error ? <FieldFooterError message={error} /> : undefined}
       validateStatus={error ? "error" : undefined}
     >
-      <Field label={label} required={required}>
+      <Field label={label} required={required} tooltip={tooltip}>
         <Controller
           name={name}
           control={control}

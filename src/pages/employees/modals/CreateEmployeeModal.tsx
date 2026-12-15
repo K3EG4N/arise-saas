@@ -13,16 +13,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEmployeeDniValidation } from "@/hooks/employee/useEmployeeDniValidation";
 import { useCreateEmployee } from "@/hooks/employee/useCreateEmployee";
 import { dataUrlToFile } from "@/utils/cropImage";
+import type { IDisclosure } from "@/interfaces/IDisclosure";
 
-export const CreateEmployeeModal = ({
-  open,
-  onCancel,
-  reload,
-}: {
-  open: boolean;
-  onCancel: () => void;
-  reload?: () => void;
-}) => {
+export const CreateEmployeeModal = ({ open, onClose, reload }: IDisclosure) => {
   const { createEmployee, loading: creating } = useCreateEmployee();
   const [currentStep, setCurrentStep] = useState(0);
   const methods = useForm<EmployeeFormValues>({
@@ -83,7 +76,7 @@ export const CreateEmployeeModal = ({
       },
       () => {
         reload?.();
-        onCancel();
+        onClose();
       },
     ),
   );
@@ -146,7 +139,7 @@ export const CreateEmployeeModal = ({
     <Modal
       open={open}
       centered
-      onCancel={onCancel}
+      onCancel={onClose}
       onOk={handleNext}
       okText={isLastStep ? "Registrar" : "Siguiente"}
       width={550}

@@ -9,6 +9,10 @@ import {
   DeleteOutlined,
   UserOutlined,
   ZoomInOutlined,
+  TeamOutlined,
+  HistoryOutlined,
+  InfoCircleOutlined,
+  InfoCircleFilled,
 } from "@ant-design/icons";
 import {
   AuditOutline,
@@ -151,6 +155,22 @@ export const ICON_REGISTRY = {
     solid: UserOutlined,
     defaultVariant: "outline",
   },
+  members: {
+    outline: TeamOutlined,
+    solid: TeamOutlined,
+    defaultVariant: "outline",
+  },
+  history: {
+    outline: HistoryOutlined,
+    solid: HistoryOutlined,
+    defaultVariant: "outline",
+  },
+  info: {
+    outline: InfoCircleOutlined,
+    solid: InfoCircleFilled,
+    defaultVariant: "outline",
+  },
+};
   google: {
     outline: GoogleColor,
     solid: GoogleColor,
