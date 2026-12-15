@@ -37,6 +37,10 @@ import {
   MicrosoftColor,
   LockOutline,
   ChangePasswordOutline,
+  WrenchOutline,
+  WrenchSolid,
+  AtCircleOutline,
+  AtCircleSolid,
 } from "./CustomIcons";
 import type { IIconEntry } from "@/interfaces/ui/IIcon";
 
@@ -165,6 +169,16 @@ export const ICON_REGISTRY = {
   changePassword: {
     outline: ChangePasswordOutline,
     solid: ChangePasswordOutline,
+    defaultVariant: "outline",
+  },
+  wrench: {
+    outline: WrenchOutline,
+    solid: WrenchSolid,
+    defaultVariant: "outline",
+  },
+  at: {
+    outline: AtCircleOutline,
+    solid: AtCircleSolid,
     defaultVariant: "outline",
   },
 } satisfies Record<string, IIconEntry>;
