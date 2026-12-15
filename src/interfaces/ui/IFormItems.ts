@@ -1,4 +1,5 @@
 import type { FieldValues, Path } from "react-hook-form";
+import type { ReactNode } from "react";
 import type { Dayjs } from "dayjs";
 
 export interface IFormFieldBase<T extends FieldValues> {
@@ -12,7 +13,11 @@ export interface IFormInput<T extends FieldValues> extends IFormFieldBase<T> {
   maxLength?: number;
   onBlur?: () => void;
   success?: boolean;
-  type?: "text" | "password";
+  type?: "text" | "password" | "email";
+  placeholder?: string;
+  autoComplete?: string;
+  rightLabel?: ReactNode;
+  size?: "default" | "large";
 }
 
 export interface IFormSelect<T extends FieldValues> extends IFormFieldBase<T> {

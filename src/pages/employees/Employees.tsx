@@ -4,7 +4,7 @@ import { AvatarWithName } from "@/components/ui/AvatarWithName";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useEmployees } from "@/hooks/employee/useEmployees";
 import { usePagination } from "@/hooks/usePagination";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import { CreateEmployeeModal } from "./modals/CreateEmployeeModal";
 import { MenuDropdown } from "@/components/ui/MenuDropdown";
 import { EmployeeDescriptionModal } from "./modals/EmployeeDescriptionModal";

@@ -14,7 +14,6 @@ import {
   InfoCircleOutlined,
   InfoCircleFilled,
 } from "@ant-design/icons";
-import type { ComponentType } from "react";
 import {
   AuditOutline,
   AuditSolid,
@@ -38,43 +37,18 @@ import {
   CloudUploadOutline,
   MaleOutline,
   FemaleOutline,
+  GoogleColor,
+  MicrosoftColor,
+  LockOutline,
+  ChangePasswordOutline,
+  WrenchOutline,
+  WrenchSolid,
+  AtCircleOutline,
+  AtCircleSolid,
 } from "./CustomIcons";
+import type { IIconEntry } from "@/interfaces/ui/IIcon";
 
-export type IconAlias =
-  | "home"
-  | "dashboard"
-  | "team"
-  | "settings"
-  | "users"
-  | "shield"
-  | "organigram"
-  | "safety"
-  | "mailBox"
-  | "refresh"
-  | "add"
-  | "edit"
-  | "delete"
-  | "detail"
-  | "filter"
-  | "upload"
-  | "download"
-  | "slider"
-  | "male"
-  | "female"
-  | "audit"
-  | "members"
-  | "history"
-  | "info"
-  | "user";
-export type IconVariant = "solid" | "outline";
-
-interface IconEntry {
-  outline: ComponentType<any>;
-  solid: ComponentType<any>;
-  defaultVariant: IconVariant;
-}
-
-export const ICON_REGISTRY: Record<IconAlias, IconEntry> = {
+export const ICON_REGISTRY = {
   home: { outline: HomeOutlined, solid: HomeFilled, defaultVariant: "outline" },
   dashboard: {
     outline: DashboardOutline,
@@ -197,3 +171,34 @@ export const ICON_REGISTRY: Record<IconAlias, IconEntry> = {
     defaultVariant: "outline",
   },
 };
+  google: {
+    outline: GoogleColor,
+    solid: GoogleColor,
+    defaultVariant: "outline",
+  },
+  microsoft: {
+    outline: MicrosoftColor,
+    solid: MicrosoftColor,
+    defaultVariant: "outline",
+  },
+  lock: {
+    outline: LockOutline,
+    solid: LockOutline,
+    defaultVariant: "outline",
+  },
+  changePassword: {
+    outline: ChangePasswordOutline,
+    solid: ChangePasswordOutline,
+    defaultVariant: "outline",
+  },
+  wrench: {
+    outline: WrenchOutline,
+    solid: WrenchSolid,
+    defaultVariant: "outline",
+  },
+  at: {
+    outline: AtCircleOutline,
+    solid: AtCircleSolid,
+    defaultVariant: "outline",
+  },
+} satisfies Record<string, IIconEntry>;

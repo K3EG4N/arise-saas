@@ -18,7 +18,7 @@ interface FieldProps {
   label: string;
   children: ReactNode;
   className?: string;
-  rightLabel?: string;
+  rightLabel?: ReactNode;
   required?: boolean;
   tooltip?: string;
 }
@@ -51,8 +51,10 @@ export const Field = ({
           </Tooltip>
         )}
       </div>
-      {rightLabel && (
+      {typeof rightLabel === "string" ? (
         <Typography.Text style={rightLabelStyle}>{rightLabel}</Typography.Text>
+      ) : (
+        rightLabel
       )}
     </div>
     {children}

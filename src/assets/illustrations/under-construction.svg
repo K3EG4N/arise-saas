@@ -1,0 +1,19 @@
+<svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="under-construction-boards">
+      <rect x="52" y="70" width="136" height="26" rx="5" />
+      <rect x="58" y="108" width="124" height="14" rx="4" />
+    </clipPath>
+  </defs>
+  <ellipse cx="120" cy="166" rx="84" ry="8" fill="#d0fbe3" />
+  <rect x="66" y="70" width="7" height="94" rx="3" fill="#045038" />
+  <rect x="167" y="70" width="7" height="94" rx="3" fill="#045038" />
+  <rect x="52" y="70" width="136" height="26" rx="5" fill="#0abf79" />
+  <rect x="58" y="108" width="124" height="14" rx="4" fill="#0abf79" />
+  <g clip-path="url(#under-construction-boards)" stroke="#ebfef4" stroke-width="9">
+    <path d="M40 130 L80 60 M64 130 L104 60 M88 130 L128 60 M112 130 L152 60 M136 130 L176 60 M160 130 L200 60 M184 130 L224 60" />
+  </g>
+  <path d="M120 34 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" fill="#6aebb1" />
+  <circle cx="46" cy="64" r="4" fill="#a4f6cc" />
+  <circle cx="196" cy="118" r="3" fill="#a4f6cc" />
+</svg>

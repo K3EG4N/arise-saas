@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { CustomTable } from "@/components/ui/CustomTable";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MenuDropdown } from "@/components/ui/MenuDropdown";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import { useDepartments } from "@/hooks/department/useDepartments";
 import { usePagination } from "@/hooks/usePagination";
 import { CreateDepartmentModal } from "./modals/CreateDepartmentModal";

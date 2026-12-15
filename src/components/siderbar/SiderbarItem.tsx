@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Tooltip } from "antd";
 import { DownOutlined } from "@ant-design/icons";
-import { resolveIcon } from "../../icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import type { IMenuItem } from "@/interfaces/IMenu";
 
 interface SidebarItemProps {

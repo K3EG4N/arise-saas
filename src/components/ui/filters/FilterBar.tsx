@@ -4,6 +4,7 @@ import {
   DatePicker,
   Input,
   Popover,
+  Radio,
   type InputRef,
 } from "antd";
 import { DeleteOutlined, DownOutlined, PlusOutlined } from "@ant-design/icons";
@@ -193,6 +194,32 @@ export const FilterBar = ({
     );
   };
 
+  const renderSingle = (
+    definition: Extract<IFilterDefinition, { type: "single" }>,
+  ) => {
+    const { key } = definition;
+    const selected = (values[key] as string[] | undefined)?.[0];
+
+    return (
+      <Radio.Group
+        value={selected}
+        aria-label={definition.label}
+        onChange={(e) => onChange(key, [e.target.value])}
+        className="flex! flex-col gap-1"
+      >
+        {definition.options.map((option) => (
+          <Radio
+            key={option.value}
+            value={option.value}
+            className="rounded px-2 py-1.5 hover:bg-gray-50"
+          >
+            {option.label}
+          </Radio>
+        ))}
+      </Radio.Group>
+    );
+  };
+
   const renderDateRange = (key: string) => {
     const range = (values[key] as IDateRange | undefined) ?? {};
 
@@ -277,7 +304,9 @@ export const FilterBar = ({
                       </div>
                       {definition.type === "dateRange"
                         ? renderDateRange(key)
-                        : renderOptions(definition)}
+                        : definition.type === "single"
+                          ? renderSingle(definition)
+                          : renderOptions(definition)}
                     </div>
                   }
                 >

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { resolveIcon } from "../icons/resolveIcon";
-import type { IconVariant } from "@/icons/registry";
+import { resolveIcon } from "@/utils/resolveIcon";
+import type { IconVariant } from "@/interfaces/ui/IIcon";
 
 export function useIcon(
   alias: string | undefined | null,

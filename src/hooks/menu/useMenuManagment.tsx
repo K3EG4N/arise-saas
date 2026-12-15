@@ -8,6 +8,7 @@ export const useMenuManagement = () => {
   const { execute } = useApiRequest();
   const { setLoading } = useLoaderContext();
   const [menu, setMenu] = useState<IMenu[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     getMenuItems();
@@ -20,8 +21,9 @@ export const useMenuManagement = () => {
 
     if (items?.isSuccess) {
       setMenu(items.value ?? []);
+      setLoaded(true);
     }
   };
 
-  return { menu };
+  return { menu, loaded };
 };

@@ -15,6 +15,10 @@ export function FormInput<T extends FieldValues>({
   onBlur,
   success,
   type = "text",
+  placeholder,
+  autoComplete,
+  rightLabel,
+  size = "default",
 }: IFormInput<T>) {
   const {
     control,
@@ -30,18 +34,21 @@ export function FormInput<T extends FieldValues>({
       help={error ? <FieldFooterError message={error} /> : undefined}
       validateStatus={error ? "error" : undefined}
     >
-      <Field label={label} required={required}>
+      <Field label={label} required={required} rightLabel={rightLabel}>
         <Controller
           name={name}
           control={control}
           render={({ field }) => (
             <InputComponent
               {...field}
+              inputMode={type === "email" ? "email" : undefined}
+              placeholder={placeholder}
+              autoComplete={autoComplete}
               onBlur={() => {
                 field.onBlur();
                 onBlur?.();
               }}
-              style={{ height: 34 }}
+              style={{ height: size === "large" ? 44 : 34 }}
               disabled={loading}
               maxLength={maxLength}
               suffix={
