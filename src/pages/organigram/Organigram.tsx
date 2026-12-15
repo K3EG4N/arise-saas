@@ -13,7 +13,7 @@ import dagre from "dagre";
 import "reactflow/dist/style.css";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button, Flex } from "antd";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import { MinusOutlined, PlusOutlined, ExpandOutlined } from "@ant-design/icons";
 
 interface EmployeeNodeData {

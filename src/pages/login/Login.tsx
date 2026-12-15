@@ -1,4 +1,4 @@
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import { LoginBrand } from "./components/LoginBrand";
 import { LoginCard } from "./components/LoginCard";
 import { LoginForm } from "./components/LoginForm";

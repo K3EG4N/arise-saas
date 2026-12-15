@@ -1,13 +1,14 @@
 import { QuestionCircleOutlined } from "@ant-design/icons";
-import { ICON_REGISTRY, type IconAlias, type IconVariant } from "./registry";
-import { createElement, type ElementType, type ReactNode } from "react";
+import { createElement } from "react";
+import { ICON_REGISTRY } from "@/icons/registry";
+import type {
+  IconAlias,
+  IIconEntry,
+  IconVariant,
+  IResolvedIcon,
+} from "@/interfaces/ui/IIcon";
 
-interface ResolvedIcon {
-  Icon: ElementType;
-  element: ReactNode;
-  isSolid: boolean;
-}
-const FALLBACK: ResolvedIcon = {
+const FALLBACK: IResolvedIcon = {
   Icon: QuestionCircleOutlined,
   isSolid: false,
   element: createElement(QuestionCircleOutlined),
@@ -20,14 +21,14 @@ function isValidAlias(alias: string): alias is IconAlias {
 export function resolveIcon(
   alias: string | undefined | null,
   variant?: IconVariant,
-): ResolvedIcon {
+): IResolvedIcon {
   if (!alias || !isValidAlias(alias)) {
     if (alias)
       console.warn(`[resolveIcon] Alias "${alias}" no existe en ICON_REGISTRY`);
     return FALLBACK;
   }
 
-  const entry = ICON_REGISTRY[alias];
+  const entry: IIconEntry = ICON_REGISTRY[alias];
   const resolvedVariant = variant ?? entry.defaultVariant;
   const Icon = resolvedVariant === "solid" ? entry.solid : entry.outline;
 
