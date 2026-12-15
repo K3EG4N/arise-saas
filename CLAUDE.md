@@ -44,7 +44,7 @@ Modals build `useForm` with `zodResolver(schema)` (or `useFormValidation(schema)
 
 - `App.tsx` nests: antd `ConfigProvider` (primary `#00A86B`) → `LoaderProvider` → `ThemeProvider` → `AuthProvider` → `RouterProvider`.
 - `src/routes/Approuter.tsx`: `Layout` → `login`, and `Main` (sidebar + `<Outlet/>` card) → feature routes.
-- The **sidebar menu comes from the backend** (`MenuService` / `useMenuManagement`). Menu items reference icons by string alias, resolved by `resolveIcon(alias, variant)` from `src/icons/registry.ts` (antd icons + custom SVGs in `CustomIcons.tsx`). To use a new icon, add it to the `IconAlias` union and `ICON_REGISTRY`. Unknown aliases fall back to a question-mark icon and log a warning.
+- The **sidebar menu comes from the backend** (`MenuService` / `useMenuManagement`). Menu items reference icons by string alias, resolved by `resolveIcon(alias, variant)` (`src/utils/resolveIcon.ts`, or the `useIcon` hook) against `ICON_REGISTRY` in `src/icons/registry.ts` (antd icons + custom SVGs in `CustomIcons.tsx`). Icon types live in `src/interfaces/ui/IIcon.ts`; `IconAlias` is derived from the registry keys, so a new icon only needs an entry in `ICON_REGISTRY`. Unknown aliases fall back to a question-mark icon and log a warning.
 - `AuthProvider` decodes the JWT `sub` and loads the current user through `EmployeeService.GetEmployeeByUserId`. Access it with `useAuthContext` (`src/hooks/context/`).
 - Theme (light/dark) toggles the `dark` class on `<html>` and is saved in localStorage.
 - Tailwind theme tokens (the `jade-*` brand palette, dot-pattern backgrounds) are defined in `src/index.css` under `@theme`.

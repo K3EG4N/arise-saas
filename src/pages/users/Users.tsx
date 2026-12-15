@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useUsers } from "../../hooks/users/useUsers";
 import { CustomTable } from "@/components/ui/CustomTable";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { usePagination } from "@/hooks/usePagination";
 import { MenuDropdown } from "@/components/ui/MenuDropdown";

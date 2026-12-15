@@ -14,7 +14,7 @@ import {
   UserOutlined,
   MailOutlined,
 } from "@ant-design/icons";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 
 export const EmployeeDescriptionModal = ({
   open,

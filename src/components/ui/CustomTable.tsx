@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { CustomSearch } from "./CustomSearch";
 import { DataTable } from "./DataTable";
 import { PaginationFooter } from "./PaginationFooter";
-import { resolveIcon } from "@/icons/resolveIcon";
+import { resolveIcon } from "@/utils/resolveIcon";
 import { TableButton } from "./table/TableButtons";
 import { FilterToggleButton } from "./filters/FilterToggleButton";
 import { FilterBar } from "./filters/FilterBar";
