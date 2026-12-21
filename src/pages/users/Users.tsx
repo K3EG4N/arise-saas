@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useUsers } from "../../hooks/users/useUsers";
 import { CustomTable } from "@/components/ui/CustomTable";
 import { resolveIcon } from "@/utils/resolveIcon";
@@ -7,23 +7,21 @@ import { usePagination } from "@/hooks/usePagination";
 import { MenuDropdown } from "@/components/ui/MenuDropdown";
 import type { IUser } from "../../interfaces/users/IUser";
 import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
-import type {
-  FilterValue,
-  FilterValues,
-  IFilterDefinition,
-} from "@/interfaces/ui/IFilters";
+// import type { FilterValues } from "@/interfaces/ui/IFilters";
 
 export const Users = () => {
-  const [filterValues, setFilterValues] = useState<FilterValues>({});
+  //   const [filterValues, setFilterValues] = useState<FilterValues>({});
   const { pagination, setPagination } = usePagination();
-  const { loading, users, getAlls } = useUsers(pagination, filterValues);
+  const { loading, users, getAlls } = useUsers(pagination);
 
   const getOptions = (user: IUser) => [
     {
       label: "Editar",
       key: "edit",
       icon: resolveIcon("edit")?.element,
-      onClick: () => {console.log(user)},
+      onClick: () => {
+        console.log(user);
+      },
     },
     {
       label: "Eliminar",
@@ -74,35 +72,34 @@ export const Users = () => {
   );
 
   const buttons: ITableButtons[] = [
-    // {
-    //   type: "primary",
-    //   label: "Registrar",
-    //   icon: resolveIcon("add")?.element,
-    //   onClick: () => {},
-    // },
     {
       label: "Refrescar",
       icon: resolveIcon("refresh")?.element,
       onClick: getAlls,
     },
-  ];
-
-  const filters: IFilterDefinition[] = [
     {
-      key: "hasEmployee",
-      label: "Empleado asignado",
-      type: "single",
-      options: [
-        { value: "true", label: "Con empleado" },
-        { value: "false", label: "Sin empleado" },
-      ],
+      label: "Exportar",
+      icon: resolveIcon("download")?.element,
+      onClick: () => {},
     },
   ];
 
-  const handleFilterChange = (key: string, value: FilterValue | undefined) => {
-    setFilterValues((prev) => ({ ...prev, [key]: value }));
-    setPagination((prev) => ({ ...prev, page: 0 }));
-  };
+  //   const filters: IFilterDefinition[] = [
+  //     {
+  //       key: "hasEmployee",
+  //       label: "Empleado asignado",
+  //       type: "single",
+  //       options: [
+  //         { value: "true", label: "Con empleado" },
+  //         { value: "false", label: "Sin empleado" },
+  //       ],
+  //     },
+  //   ];
+
+  //   const handleFilterChange = (key: string, value: FilterValue | undefined) => {
+  //     setFilterValues((prev) => ({ ...prev, [key]: value }));
+  //     setPagination((prev) => ({ ...prev, page: 0 }));
+  //   };
 
   return (
     <section className="flex h-full min-h-0 w-full flex-col gap-4">
@@ -127,11 +124,11 @@ export const Users = () => {
         meta={users}
         rowKey={(t) => t.userId}
         onPaginationChange={setPagination}
-        filters={{
-          definitions: filters,
-          values: filterValues,
-          onChange: handleFilterChange,
-        }}
+        // filters={{
+        //   definitions: filters,
+        //   values: filterValues,
+        //   onChange: handleFilterChange,
+        // }}
       />
     </section>
   );
