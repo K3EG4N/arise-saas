@@ -18,11 +18,13 @@ import type {
   FilterValues,
   IFilterDefinition,
 } from "@/interfaces/ui/IFilters";
+import { UploadFileModal } from "@/components/ui/UploadFileModal";
 
 export const Employees = () => {
   const [filterValues, setFilterValues] = useState<FilterValues>({});
   const [openCreate, setOpenCreate] = useState(false);
   const [openDetail, setOpenDetail] = useState(false);
+  const [openUpload, setOpenUpload] = useState(false);
   const [employee, setEmployee] = useState<IEmployees>();
   const { departmentOptions } = useDepartmentOptions();
   const { areaOptions } = useAreaOptions();
@@ -47,7 +49,7 @@ export const Employees = () => {
         {
           label: "Cargar archivo",
           icon: resolveIcon("upload")?.element,
-          onClick: () => {},
+          onClick: () => setOpenUpload(true),
         },
       ],
     },
@@ -282,6 +284,14 @@ export const Employees = () => {
         open={openCreate}
         onClose={() => setOpenCreate(false)}
         reload={getEmployees}
+      />
+
+      <UploadFileModal
+        title="Carga masiva de empleados"
+        subtitle="Sube un archivo Excel con la información de los empleados"
+        open={openUpload}
+        onClose={() => setOpenUpload(false)}
+        type="excel"
       />
 
       <EmployeeDescriptionModal
