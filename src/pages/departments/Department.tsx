@@ -100,14 +100,6 @@ export const Department = () => {
       <PageHeader
         title="Departamentos"
         description="Gestione los departamentos de la organización"
-        breadcrumbItems={[
-          {
-            title: "Organización",
-          },
-          {
-            title: "Departamentos",
-          },
-        ]}
       />
 
       <CustomTable

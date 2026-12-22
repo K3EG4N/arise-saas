@@ -94,8 +94,9 @@ export const Position = () => {
         key: "isLeadership",
         width: 120,
         align: "center" as const,
-        render: (position: IPosition) =>
+        render: (position: IPosition) => (
           <span>{position.isLeadership ? "Sí" : "No"}</span>
+        ),
       },
       {
         title: "Acciones",
@@ -114,14 +115,6 @@ export const Position = () => {
       <PageHeader
         title="Puestos"
         description="Gestione los puestos de la organización"
-        breadcrumbItems={[
-          {
-            title: "Organización",
-          },
-          {
-            title: "Puestos",
-          },
-        ]}
       />
 
       <CustomTable

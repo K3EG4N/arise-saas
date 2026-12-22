@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { CustomTable } from "@/components/ui/CustomTable";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { resolveIcon } from "@/utils/resolveIcon";
@@ -11,7 +11,6 @@ import type { ITeamMember } from "@/interfaces/teams/ITeamMember";
 import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
 
 export const TeamMember = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const state = location.state as { teamName?: string } | null;
   const teamName = state?.teamName ?? "Equipo";
@@ -87,15 +86,6 @@ export const TeamMember = () => {
       <PageHeader
         title={`Equipo de ${teamName}`}
         description="Consulte los miembros del equipo"
-        breadcrumbItems={[
-          {
-            title: "Equipos",
-            onClick: () => navigate("/teams"),
-          },
-          {
-            title: `${teamName}: Miembros`,
-          },
-        ]}
       />
 
       <CustomTable

@@ -102,14 +102,6 @@ export const Area = () => {
       <PageHeader
         title="Areas"
         description="Gestione las areas de la organización"
-        breadcrumbItems={[
-          {
-            title: "Organización",
-          },
-          {
-            title: "Areas",
-          },
-        ]}
       />
 
       <CustomTable

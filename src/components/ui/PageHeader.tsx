@@ -1,15 +1,7 @@
 import type { IPageHeader } from "@/interfaces/ui/IPageHader";
-import { HomeOutlined } from "@ant-design/icons";
-import { Breadcrumb, Typography } from "antd";
-import { useNavigate } from "react-router-dom";
+import { Typography } from "antd";
 
-export const PageHeader = ({
-  title,
-  description,
-  breadcrumbItems,
-}: IPageHeader) => {
-  const navigate = useNavigate();
-
+export const PageHeader = ({ title, description }: IPageHeader) => {
   return (
     <section className="flex w-full justify-between">
       <div>
@@ -18,25 +10,6 @@ export const PageHeader = ({
         </Typography.Title>
         <Typography.Text type="secondary">{description}</Typography.Text>
       </div>
-      <Breadcrumb
-        items={[
-          {
-            title: <HomeOutlined className="cursor-pointer" />,
-            onClick: () => {
-              navigate("/");
-            },
-          },
-          ...breadcrumbItems.map((item) => ({
-            title: item.onClick ? (
-              <span className="cursor-pointer">{item.title}</span>
-            ) : (
-              item.title
-            ),
-            onClick: item.onClick,
-          })),
-        ]}
-        style={{ fontSize: 13 }}
-      />
     </section>
   );
 };
