@@ -18,7 +18,12 @@ httpClient.interceptors.request.use(
 
 httpClient.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
+    const data = error.response?.data;
+    if (data instanceof Blob && data.type.includes("json")) {
+      error.response.data = JSON.parse(await data.text());
+    }
+
     if (error.response?.status === 401) {
       localStorage.removeItem("token");
       navigateTo("/login");
