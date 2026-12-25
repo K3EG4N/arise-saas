@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Breadcrumb, Button, Tooltip } from "antd";
 import { HomeOutlined } from "@ant-design/icons";
-import { BellOutline } from "@/icons/CustomIcons";
+import { BellOutline, ChatOutline } from "@/icons/CustomIcons";
 import { CustomSearch } from "../ui/CustomSearch";
 import { Kbd } from "../ui/Kbd";
 import { SettingsPopover } from "./SettingsPopover";
@@ -61,6 +61,15 @@ export const Navbar = ({ menu }: NavbarProps) => {
       />
 
       <div className="flex items-center justify-end gap-1">
+        <Tooltip title="Chat">
+          <Button
+            aria-label="Chat"
+            icon={<ChatOutline />}
+            type="text"
+            size="large"
+          />
+        </Tooltip>
+
         <Tooltip title="Notificaciones">
           <Button
             aria-label="Notificaciones"
