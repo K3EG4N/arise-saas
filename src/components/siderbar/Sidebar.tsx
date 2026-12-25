@@ -14,7 +14,7 @@ export const Sidebar = ({ menu }: SidebarProps) => {
 
   return (
     <aside
-      className={`gap-f flex h-full shrink-0 flex-col overflow-x-hidden rounded-lg border border-stone-200 bg-white p-4 transition-[width] duration-500 ease-in-out ${
+      className={`flex h-full shrink-0 flex-col overflow-x-hidden rounded-lg bg-white p-4 shadow transition-[width] duration-500 ease-in-out ${
         collapsed ? "w-[81.6px]" : "w-70"
       }`}
     >
