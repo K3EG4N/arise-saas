@@ -2,9 +2,10 @@ import { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Breadcrumb, Button, Divider, Tooltip } from "antd";
 import { HomeOutlined } from "@ant-design/icons";
-import { BellOutline, SettingsOutline } from "@/icons/CustomIcons";
+import { BellOutline } from "@/icons/CustomIcons";
 import { CustomSearch } from "../ui/CustomSearch";
 import { Kbd } from "../ui/Kbd";
+import { SettingsPopover } from "./SettingsPopover";
 import type { IMenu, IMenuItem } from "@/interfaces/IMenu";
 
 interface NavbarProps {
@@ -68,9 +69,7 @@ export const Navbar = ({ menu }: NavbarProps) => {
           <Button icon={<BellOutline />} type="text" />
         </Tooltip>
 
-        <Tooltip title="Configuración">
-          <Button icon={<SettingsOutline />} type="text" />
-        </Tooltip>
+        <SettingsPopover />
       </div>
     </header>
   );
