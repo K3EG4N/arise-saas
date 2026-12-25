@@ -27,8 +27,8 @@ const CONFIG: Record<FileKind, DropZoneConfig> = {
   excel: {
     badges: ["CSV", "XLSX", "XLS"],
     label: "Arrastra tu archivo aquí",
-    hint: "XLSX, CSV o XLS",
-    accept: [".xlsx", ".csv", ".xls"],
+    hint: "XLSX",
+    accept: [".xlsx"],
   },
   zip: {
     badges: ["RAR", "ZIP"],
