@@ -106,11 +106,6 @@ export const Users = () => {
       <PageHeader
         title="Usuarios"
         description="Administre los usuarios de la organización"
-        breadcrumbItems={[
-          {
-            title: "Usuarios",
-          },
-        ]}
       />
 
       <CustomTable

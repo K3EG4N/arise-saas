@@ -149,11 +149,6 @@ export const Team = () => {
       <PageHeader
         title="Equipos de Trabajo"
         description="Visualice la estructura de los equipos de trabajo de la empresa"
-        breadcrumbItems={[
-          {
-            title: "Equipos",
-          },
-        ]}
       />
 
       <CustomTable

@@ -225,7 +225,6 @@ export const Organigram = () => {
       <PageHeader
         title="Organigrama"
         description="Visualice la estructura organizacional de la empresa"
-        breadcrumbItems={[{ title: "Organigrama" }]}
       />
       <Flex>
         <Button icon={resolveIcon("refresh")?.element}>Refrescar</Button>

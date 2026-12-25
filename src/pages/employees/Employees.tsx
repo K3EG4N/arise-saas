@@ -268,11 +268,6 @@ export const Employees = () => {
       <PageHeader
         title="Empleados"
         description="Administra los empleados de su organización y sus datos de contacto."
-        breadcrumbItems={[
-          {
-            title: "Empleados",
-          },
-        ]}
       />
 
       <CustomTable
