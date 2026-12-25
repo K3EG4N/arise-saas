@@ -63,7 +63,20 @@ export const Employees = () => {
       type: "default",
       label: "Exportar",
       icon: resolveIcon("download")?.element,
-      onClick: () => {},
+      items: [
+        {
+          label: "Excel",
+          extra: ".xlsx",
+          icon: resolveIcon("xlsx")?.element,
+          onClick: () => setOpenUpload(true),
+        },
+        {
+          label: "PDF",
+          extra: ".pdf",
+          icon: resolveIcon("pdf")?.element,
+          onClick: () => setOpenCreate(true),
+        },
+      ],
     },
   ];
 
