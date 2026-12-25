@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Breadcrumb, Button, Divider, Tooltip } from "antd";
+import { Breadcrumb, Button, Tooltip } from "antd";
 import { HomeOutlined } from "@ant-design/icons";
 import { BellOutline } from "@/icons/CustomIcons";
 import { CustomSearch } from "../ui/CustomSearch";
@@ -42,9 +42,9 @@ export const Navbar = ({ menu }: NavbarProps) => {
   );
 
   return (
-    <header className="flex h-15 shrink-0 items-center gap-3 rounded-lg bg-white px-5 shadow">
+    <header className="grid h-15 shrink-0 grid-cols-[minmax(0,1fr)_min(440px,40%)_minmax(max-content,1fr)] items-center gap-6 rounded-lg bg-white pr-3 pl-5 shadow">
       <Breadcrumb
-        className="min-w-0 truncate text-[13px]"
+        className="min-w-0 overflow-hidden text-[13px] whitespace-nowrap [&_ol]:flex-nowrap!"
         items={[
           {
             title: <HomeOutlined className="cursor-pointer" />,
@@ -54,19 +54,20 @@ export const Navbar = ({ menu }: NavbarProps) => {
         ]}
       />
 
-      <div className="ml-auto flex items-center gap-3">
-        <div className="w-75">
-          <CustomSearch
-            placeholder="Buscar empleados, áreas, equipos..."
-            suffix={<Kbd>Ctrl + K</Kbd>}
-            hotkey="k"
-          />
-        </div>
+      <CustomSearch
+        placeholder="Buscar empleados, páginas o acciones"
+        suffix={<Kbd>Ctrl + K</Kbd>}
+        hotkey="k"
+      />
 
-        <Divider orientation="vertical" className="m-0! h-6!" />
-
+      <div className="flex items-center justify-end gap-1">
         <Tooltip title="Notificaciones">
-          <Button icon={<BellOutline />} type="text" />
+          <Button
+            aria-label="Notificaciones"
+            icon={<BellOutline />}
+            type="text"
+            size="large"
+          />
         </Tooltip>
 
         <SettingsPopover />
