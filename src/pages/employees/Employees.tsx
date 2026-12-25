@@ -11,6 +11,7 @@ import { EmployeeDescriptionModal } from "./modals/EmployeeDescriptionModal";
 import { useDepartmentOptions } from "@/hooks/department/useDepartmentOptions";
 import { useAreaOptions } from "@/hooks/areas/useAreaOptions";
 import { usePositionOptions } from "@/hooks/position/usePositionOptions";
+import { CreateMassiveEmployeeModal } from "./modals/CreateMassiveEmployeeModal";
 import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
 import type { IEmployees } from "@/interfaces/employee/IEmployee";
 import type {
@@ -18,7 +19,6 @@ import type {
   FilterValues,
   IFilterDefinition,
 } from "@/interfaces/ui/IFilters";
-import { UploadFileModal } from "@/components/ui/UploadFileModal";
 
 export const Employees = () => {
   const [filterValues, setFilterValues] = useState<FilterValues>({});
@@ -286,12 +286,10 @@ export const Employees = () => {
         reload={getEmployees}
       />
 
-      <UploadFileModal
-        title="Carga masiva de empleados"
-        subtitle="Sube un archivo Excel con la información de los empleados"
+      <CreateMassiveEmployeeModal
         open={openUpload}
         onClose={() => setOpenUpload(false)}
-        type="excel"
+        reload={getEmployees}
       />
 
       <EmployeeDescriptionModal
