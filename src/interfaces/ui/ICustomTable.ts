@@ -25,6 +25,7 @@ export interface ICustomTable<T> {
 export interface ITableButtonItem {
   key?: string;
   label: string;
+  extra?: string;
   icon?: React.ReactNode;
   disabled?: boolean;
   onClick: () => void;
