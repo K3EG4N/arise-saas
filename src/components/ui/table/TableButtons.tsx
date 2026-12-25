@@ -8,6 +8,7 @@ export const TableButton = ({ button }: { button: ITableButtons }) => {
     const menuItems: MenuProps["items"] = button.items.map((item, index) => ({
       key: item.key ?? String(index),
       label: item.label,
+      extra: item.extra,
       icon: item.icon,
       disabled: item.disabled,
       onClick: item.onClick,

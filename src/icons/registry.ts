@@ -45,6 +45,8 @@ import {
   WrenchSolid,
   AtCircleOutline,
   AtCircleSolid,
+  PDFOutline,
+  ExcelOutline,
 } from "./CustomIcons";
 import type { IIconEntry } from "@/interfaces/ui/IIcon";
 
@@ -198,6 +200,16 @@ export const ICON_REGISTRY = {
   at: {
     outline: AtCircleOutline,
     solid: AtCircleSolid,
+    defaultVariant: "outline",
+  },
+  pdf: {
+    outline: PDFOutline,
+    solid: PDFOutline,
+    defaultVariant: "outline",
+  },
+  xlsx: {
+    outline: ExcelOutline,
+    solid: ExcelOutline,
     defaultVariant: "outline",
   },
 } satisfies Record<string, IIconEntry>;

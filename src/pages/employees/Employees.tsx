@@ -11,6 +11,7 @@ import { EmployeeDescriptionModal } from "./modals/EmployeeDescriptionModal";
 import { useDepartmentOptions } from "@/hooks/department/useDepartmentOptions";
 import { useAreaOptions } from "@/hooks/areas/useAreaOptions";
 import { usePositionOptions } from "@/hooks/position/usePositionOptions";
+import { CreateMassiveEmployeeModal } from "./modals/CreateMassiveEmployeeModal";
 import type { ITableButtons } from "@/interfaces/ui/ICustomTable";
 import type { IEmployees } from "@/interfaces/employee/IEmployee";
 import type {
@@ -23,6 +24,7 @@ export const Employees = () => {
   const [filterValues, setFilterValues] = useState<FilterValues>({});
   const [openCreate, setOpenCreate] = useState(false);
   const [openDetail, setOpenDetail] = useState(false);
+  const [openUpload, setOpenUpload] = useState(false);
   const [employee, setEmployee] = useState<IEmployees>();
   const { departmentOptions } = useDepartmentOptions();
   const { areaOptions } = useAreaOptions();
@@ -47,7 +49,7 @@ export const Employees = () => {
         {
           label: "Cargar archivo",
           icon: resolveIcon("upload")?.element,
-          onClick: () => {},
+          onClick: () => setOpenUpload(true),
         },
       ],
     },
@@ -61,7 +63,20 @@ export const Employees = () => {
       type: "default",
       label: "Exportar",
       icon: resolveIcon("download")?.element,
-      onClick: () => {},
+      items: [
+        {
+          label: "Excel",
+          extra: ".xlsx",
+          icon: resolveIcon("xlsx")?.element,
+          onClick: () => setOpenUpload(true),
+        },
+        {
+          label: "PDF",
+          extra: ".pdf",
+          icon: resolveIcon("pdf")?.element,
+          onClick: () => setOpenCreate(true),
+        },
+      ],
     },
   ];
 
@@ -276,6 +291,12 @@ export const Employees = () => {
       <CreateEmployeeModal
         open={openCreate}
         onClose={() => setOpenCreate(false)}
+        reload={getEmployees}
+      />
+
+      <CreateMassiveEmployeeModal
+        open={openUpload}
+        onClose={() => setOpenUpload(false)}
         reload={getEmployees}
       />
 

@@ -14,6 +14,9 @@ const isCancelError = (err: unknown) =>
   axios.isCancel(err) ||
   (err instanceof DOMException && err.name === "AbortError");
 
+const getResultMessage = (result: unknown) =>
+  (result as Partial<IResult> | null)?.message;
+
 function getFirstValidationError(
   problemDetails?: IValidation,
 ): string | undefined {
@@ -57,10 +60,10 @@ export const useApiRequest = () => {
 
   const pendingRef = useRef(0);
 
-  const execute = async <T = never,>(
-    fn: () => Promise<IResult<T>>,
+  const execute = async <R,>(
+    fn: () => Promise<R>,
     options?: ExecuteOptions,
-  ): Promise<IResult<T> | null> => {
+  ): Promise<R | null> => {
     pendingRef.current++;
     setLoading(true);
 
@@ -68,8 +71,10 @@ export const useApiRequest = () => {
       const result = await fn();
 
       if (!options?.silentSuccess) {
-        if (result.message) {
-          message.success(result.message);
+        const resultMessage = getResultMessage(result);
+
+        if (resultMessage) {
+          message.success(resultMessage);
         } else if (options?.successMessage) {
           message.success(options.successMessage);
         }
