@@ -10,7 +10,7 @@ export interface ITeamMember {
 }
 
 export interface ITeamMemberFilter {
-  page: number;
-  pageSize: number;
+  skip: number;
+  take: number;
   search?: string;
 }

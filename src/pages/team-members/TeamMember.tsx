@@ -35,7 +35,7 @@ export const TeamMember = () => {
         width: 70,
         align: "center" as const,
         render: (_record: unknown, index: number) =>
-          pagination.page + index + 1,
+          pagination.skip + index + 1,
       },
       {
         title: "Empleado",
@@ -78,7 +78,7 @@ export const TeamMember = () => {
           ),
       },
     ],
-    [pagination.page],
+    [pagination.skip],
   );
 
   return (

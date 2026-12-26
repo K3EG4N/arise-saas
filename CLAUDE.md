@@ -23,7 +23,7 @@ This is the frontend of an HR / organization management app (employees, areas, t
 
 ### Request flow: Service → Hook → Page
 
-1. **Services** (`src/services/*Service.ts`) are thin objects of async functions that call `httpClient` and return `response.data` typed as `IResult<T>` (`src/interfaces/IRequest.ts`). List endpoints return `IResult<IPagedResult<T>>` and take an `IPagination` (`page`, `pageSize`, `search`) as query params, plus an optional `AbortSignal`.
+1. **Services** (`src/services/*Service.ts`) are thin objects of async functions that call `httpClient` and return `response.data` typed as `IResult<T>` (`src/interfaces/IRequest.ts`). List endpoints return `IResult<IPagedResult<T>>` and take an `IPagination` (`skip`, `take`, `search`; `skip` is the row offset, not a page number) as query params, plus an optional `AbortSignal`.
 2. **Hooks** (`src/hooks/<domain>/use*.tsx`), one per operation (`useAreas`, `useCreateArea`, `useUpdateArea`, `useDeleteArea`, `use*Options` for select dropdowns), wrap service calls in `useApiRequest().execute(...)` and check `response?.isSuccess`. Mutation hooks take an `onSuccess` callback.
 3. **`useApiRequest`** (`src/hooks/useApiRequest.tsx`) is the central place for request handling: it tracks loading, shows antd `message.success` with the backend's `result.message` (or `successMessage`), and on error parses ASP.NET ProblemDetails (`IValidation`) to show the first validation error. It returns `null` on failure and ignores aborts. Options: `silent`, `silentSuccess`, `errorFallback`.
 4. List hooks use `useAbortController().getSignal()` to cancel stale requests and refetch whenever the `pagination` object from `usePagination()` changes.

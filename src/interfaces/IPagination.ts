@@ -8,6 +8,6 @@ export interface IPagedResult<T> {
 
 export interface IPagination {
   search?: string;
-  pageSize: number;
-  page: number;
+  skip: number;
+  take: number;
 }

@@ -260,7 +260,7 @@ export const Employees = () => {
 
   const handleFilterChange = (key: string, value: FilterValue | undefined) => {
     setFilterValues((prev) => ({ ...prev, [key]: value }));
-    setPagination((prev) => ({ ...prev, page: 0 }));
+    setPagination((prev) => ({ ...prev, skip: 0 }));
   };
 
   return (

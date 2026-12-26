@@ -5,8 +5,8 @@ export function usePagination({
   initialTake = 15,
 }: { initialTake?: number } = {}) {
   const [pagination, setPagination] = useState<IPagination>({
-    page: 0,
-    pageSize: initialTake,
+    skip: 0,
+    take: initialTake,
     search: "",
   });
 

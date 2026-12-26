@@ -35,13 +35,13 @@ export const CustomTable = <T,>({
   const handlePageChange = (page: number, pageSize?: number) => {
     onPaginationChange?.((prev) => ({
       ...prev,
-      page: (page - 1) * (pageSize ?? prev.pageSize),
-      pageSize: pageSize ?? prev.pageSize,
+      skip: (page - 1) * (pageSize ?? prev.take),
+      take: pageSize ?? prev.take,
     }));
   };
 
   const handleShowSizeChange = (_: number, pageSize: number) => {
-    onPaginationChange?.((prev) => ({ ...prev, page: 0, pageSize: pageSize }));
+    onPaginationChange?.((prev) => ({ ...prev, skip: 0, take: pageSize }));
   };
 
   const searchTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -51,13 +51,13 @@ export const CustomTable = <T,>({
   const handleSearch = (v?: string) => {
     clearTimeout(searchTimer.current);
     searchTimer.current = setTimeout(() => {
-      onPaginationChange?.((prev) => ({ ...prev, page: 0, search: v ?? "" }));
+      onPaginationChange?.((prev) => ({ ...prev, skip: 0, search: v ?? "" }));
     }, SEARCH_DELAY_MS);
   };
 
   const tablePagination = {
     current: meta?.page ?? 1,
-    pageSize: meta?.pageSize ?? pagination?.pageSize ?? 10,
+    pageSize: meta?.pageSize ?? pagination?.take ?? 10,
     total: meta?.total ?? 0,
   };
 
