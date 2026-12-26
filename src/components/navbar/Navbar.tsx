@@ -57,6 +57,7 @@ export const Navbar = ({ menu }: NavbarProps) => {
       <CustomSearch
         placeholder="Buscar empleados, páginas o acciones"
         suffix={<Kbd>Ctrl + K</Kbd>}
+        size="large"
         hotkey="k"
       />
 
